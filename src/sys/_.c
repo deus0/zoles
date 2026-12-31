@@ -9,9 +9,10 @@ static void zox_systems_zoles(ecs* world) {
         [in] players.PlayerState,
         [none] players.Player
     );
-    zox_system(
+    // main thread: one told to says things and shoots
+    zox_system_1(
         pal_think_system,
-        zoxp_update,
+        zoxp_spawn,
         [in] transforms3.Position3D,
         [in] transforms3.Bounds3D,
         [out] zoxgame.PalThought,

@@ -1,5 +1,6 @@
 zox_tag(ActionGrab);            // a button: picks up what's ahead, or puts it down
 zox_tag(PortalGun);             // a robot's skill, one for each of its portals
+zoxc_float3(PalSaw);            // where a pal last saw this
 // on a pal, the robot nobody plays (sys/pal.c)
 zox_tag(Pal);
 zoxc_double(PalThought);        // when it last made up its mind, the engine's time
@@ -12,6 +13,7 @@ zoxc_float(PalStalled);           // seconds it's walked and got nowhere
 static void zox_components_zoles(ecs* world) {
     zoxd_tag(ActionGrab);
     zoxd_tag(PortalGun);
+    zoxd_float3(PalSaw);
     zoxd_tag(Pal);
     zoxd_double(PalThought);
     zoxd_float3(PalWay);

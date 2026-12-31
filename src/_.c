@@ -1,4 +1,4 @@
-// zoles: two small robots through three chambers of portals, plates and crates. One is played and the other a pal, or two play side by side
+// zoles: two small robots from home through seven chambers of portals, plates and crates. One is played and the other a pal, or two play side by side
 //  - the chambers are node graphs (res/graphs, doc/modules/levels.md in the engine), what's in them is the engine's levels, portals and hands
 //  make run
 #include "set/_.c"
@@ -18,6 +18,10 @@ static void process_launch_zoles(iter* it) {
         if (launch_argument(world, it->entities[i], zox_lookup(world, "zoxgame"), argv)) {
             if (!strcmp(argv[1], "--alone")) {
                 zoles_alone = 1;
+            } else if (!strcmp(argv[1], "--level")) {
+                snprintf(zoles_level, sizeof(zoles_level), "%s", argv[2]);
+            } else if (!strcmp(argv[1], "--friend")) {
+                snprintf(zoles_friend, sizeof(zoles_friend), "%s", argv[2]);
             } else {
                 zoles_says_to(world, argv[2]);
             }
@@ -29,14 +33,17 @@ void import_zoxgame(ecs* world) {
     zox_module(zoxgame);
     game_name = "zoles";
     zox_launch_help("Game", "        --alone             one robot, no pal\n"
+        "        --level <name>      another level of res/graphs, gallery: its concrete walls\n"
+        "        --friend <file>     the pal goes by the orders written there, what it senses is written to <file>.sees\n"
         "        --says <file>       what's going on written there, for play from a script\n");
-    static const char* launch_args[] = { "--alone", "--says" };
-    spawn_launch_args(world, zox_lookup(world, "zoxgame"), launch_args, 2);
+    static const char* launch_args[] = { "--alone", "--level", "--says", "--friend" };
+    spawn_launch_args(world, zox_lookup(world, "zoxgame"), launch_args, 4);
     zox_on_add(process_launch_zoles, [none] args.ArgInvoke);
 #ifdef zox_tests
     zox_tsts_zoles();
 #endif
     zox_game_camera_mode = zox_camera_state_first_person;
+    air_friction3 = zoles_air_friction;
     add_touch_button(world, (TouchButton) { .click = { &button_event_jump }, .corner = float2_bottom_right, .graph = texture_graph_arrow });
     portal_snap = 0;        // they open where they're shot
     render_sun_light = float3_single(0.55f);

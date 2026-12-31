@@ -45,7 +45,7 @@ static void zoles_says_write(ecs* world, const char* path) {
     zox_each_end();
     zox_each_begin(Portal);
         const float3 at = zox_getv(e, Position3D), out = float4_rotate_float3(zox_getv(e, Rotation3D), (float3) { 0, 0, 1 });
-        fprintf(file, "portal %i at %.2f %.2f %.2f out %.0f %.0f %.0f linked %i\n", zox_getv(e, PortalSlot), at.x, at.y, at.z, out.x, out.y, out.z,
+        fprintf(file, "portal %i at %.2f %.2f %.2f out %.0f %.0f %.0f linked %i\n", zox_has(e, PortalSlot) ? zox_getv(e, PortalSlot) : 9, at.x, at.y, at.z, out.x, out.y, out.z,
             zox_valid(zox_get_link(world, e, PortalLink)));
     zox_each_end();
     fclose(file);

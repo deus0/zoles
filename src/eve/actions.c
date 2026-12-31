@@ -3,26 +3,29 @@ static void zoles_gun_fire(ecs* world, entity e, byte slot) {
     zox_setv(e, ActivateBegin, zox_dirty_trigger);
 }
 
+static void zoles_shoot_slot(ecs* world, entity character, byte slot) {
+    entity gun = 0;
+    byte at = 0;
+    iter guns = zox_children(world, character);
+    while (zox_children_next(guns)) {
+        for (int j = 0; j < guns.count; j++) {
+            if (zox_has(guns.entities[j], PortalGun) && at++ == slot) {
+                gun = guns.entities[j];
+            }
+        }
+    }
+    if (gun) {
+        zoles_gun_fire(world, gun, slot);
+    }
+}
+
 // a player's portal guns: each button shoots its own portal
 static void zoles_shoot(iter* it, byte slot) {
     zox_sys_world();
     for (int i = 0; i < it->count; i++) {
         const entity character = player3_acts_with(world, get_input_action_player(world, it->entities[i]));
-        if (!character) {
-            continue;
-        }
-        entity gun = 0;
-        byte at = 0;
-        iter guns = zox_children(world, character);
-        while (zox_children_next(guns)) {
-            for (int j = 0; j < guns.count; j++) {
-                if (zox_has(guns.entities[j], PortalGun) && at++ == slot) {
-                    gun = guns.entities[j];
-                }
-            }
-        }
-        if (gun) {
-            zoles_gun_fire(world, gun, slot);
+        if (character) {
+            zoles_shoot_slot(world, character, slot);
         }
     }
 }

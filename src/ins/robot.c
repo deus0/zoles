@@ -34,7 +34,7 @@ static entity spawn_robot(ecs* world, entity player, entity realm, float3 place,
         { robot_shells[which % 2], { 225, 225, 220 }, { 45, 48, 58 }, { 130, 240, 250 }, { 150, 155, 165 } } };
     spawn_capsule_body_design(world, e, robot_height, robot_mass, &design, 0, player ? zox_get_link(world, player, CameraLink) : 0);
     zox_setv(e, LevelRest, at);
-    for (byte slot = 0; slot < 2 && player; slot++) {
+    for (byte slot = 0; slot < 2; slot++) {
         const entity gun = spawn_user_skill(world, e, prefab_skill_portal);
         zox_add(gun, PortalGun);
         zox_setv(gun, PortalSlot, slot);

@@ -6,7 +6,7 @@ It makes up its mind a few times a second, by the chamber they're in (the first 
  2. it can get to the last plate: it waits on it
  3. a plate anyone can press, not held by someone else: it stands on it
  4. else it follows the player
-It gets about by the level's own ways, and through whatever portals the player has open: it opens none itself.
+It gets about by the level's own ways, and through whatever portals are open: with nobody to tell it to (friend.c) it opens none itself.
 */
 #define pal_thinks 0.25f            // seconds between
 #define pal_follows 1.6f            // metres from its player it stops at
@@ -82,6 +82,19 @@ static float3 pal_crate_feet(ecs* world, entity crate) {
     return (float3) { at.x, at.y - zox_getv(crate, Bounds3D).y, at.z };
 }
 
+// is a crate on a plate that wants one already
+static byte pal_crate_placed(ecs* world, entity crate) {
+    const float3 at = pal_crate_feet(world, crate);
+    byte placed = 0;
+    zox_each_begin(SwitchCrate);
+        if (zox_has(e, SwitchOn)) {
+            const float3 half = zox_getv(e, Bounds3D), plate = zox_getv(e, LevelRest);
+            placed |= fabsf(at.x - plate.x) < half.x && fabsf(at.z - plate.z) < half.z && fabsf(at.y - plate.y) < 0.5f;
+        }
+    zox_each_end();
+    return placed;
+}
+
 // its hands didn't get hold of it from here: off to its side, to try from there
 static void pal_goes_round(pal_mind* m, float3 at) {
     body_let_go(m->world, m->e);
@@ -105,9 +118,18 @@ static byte pal_carries(pal_mind* m, entity plate) {
         }
         return pal_goes(m, to, 0.05f);
     }
+    // the closest of the chamber's it can walk to, that's no use where it is
     crate = 0;
+    float closest = FLT_MAX;
     zox_each_begin(Loose3D);
-        if (!crate && !pal_crate_held_by_another(world, m->e, e)) {
+        if (!zox_has(e, LevelSection) || zox_getv(e, LevelSection) != zox_getv(plate, LevelSection) || pal_crate_held_by_another(world, m->e, e) ||
+            pal_crate_placed(world, e)) {
+            continue;
+        }
+        const level_path path = level_path_find(world, m->feet, pal_crate_feet(world, e));
+        const float length = path.found ? path.length : pal_across(m->feet, zox_getv(e, Position3D)) < pal_grabs ? 0 : FLT_MAX;
+        if (length < closest) {
+            closest = length;
             crate = e;
         }
     zox_each_end();
@@ -138,8 +160,13 @@ static byte pal_carries(pal_mind* m, entity plate) {
     return pal_goes(m, at, pal_grabs - 0.05f);
 }
 
+#include "friend.c"
+
 static void pal_decides(pal_mind* m) {
     ecs* world = m->world;
+    if (friend_decides(m)) {
+        return;
+    }
     const entity goal = pal_goal(world);
     if (goal) {
         const byte section = zox_getv(goal, LevelSection);
