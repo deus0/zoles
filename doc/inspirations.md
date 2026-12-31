@@ -6,6 +6,7 @@
     - ai nemesis
     - puzzles
     - coop
+    - panel + scifi feeling, fully automated environments
 - Stanley Parable
     - philosophical tidings in speeches
     - office liminal spaces
@@ -22,3 +23,9 @@
     - puzzles
 Supraland
     - puzzles la
+
+    
+Love death and robots
+    - robots episode
+Boston Dynamics
+    - robots, humanoids kek

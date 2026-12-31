@@ -1,0 +1,12 @@
+# office carpet in squares, each laid a quarter turned to the ones beside it: rows of loops, worn. Four squares a texture. Grey, its colour its material's
+texture carpet size=128 tile=1
+fill color=150,150,150
+each i=0,15
+box row color=132,132,132 position=0,$i*4 size=64,2
+box row_far color=132,132,132 position=64,64+$i*4 size=64,2
+box line color=138,138,138 position=64+$i*4,0 size=2,64
+box line_far color=138,138,138 position=$i*4,64 size=2,64
+next
+specks color=150,150,150 light=0.08 count=250 width=1
+specks color=150,150,150 light=-0.1 count=250 width=1
+vary amount=12

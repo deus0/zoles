@@ -1,0 +1,17 @@
+# where they wake up: an office with nobody in it, a wooden door open at its end. The panel on its south wall leads here from the hub, once it's all done
+level office
+place at=0,0,0
+room at=0,0,0 size=12,3,12
+build look from=office_look at=0,0,0
+portal back at=0,0,-5.93 size=1.2,2,0
+spawn at=-0.6,0,-4.4
+spawn at=0.6,0,-4.4
+way at=0,0,-4.4
+way at=0,0,0
+way at=0,0,4.8
+build desk from="office_desk seed=2 mug=70,110,160" at=-3.9,0,-2.6
+build desk from="office_desk side=-1 cake=1" at=3.9,0,-2.6
+build desk from="office_desk screens=2 seed=5" at=-3.9,0,0.8
+build desk from="office_desk side=-1 seed=7 mug=230,200,90" at=3.9,0,0.8
+build desk from="office_desk screens=2 seed=3 away=0.8" at=-3.9,0,4.2
+build desk from="office_desk side=-1 seed=8 mug=90,150,90" at=3.9,0,4.2

@@ -63,12 +63,8 @@ box part_5 at=0,2.4,-8.93 size=1.8,0.14,0.14
 combine trims of=part_0,part_1,part_2,part_3,part_4,part_5
 apply material of=trims material=trim
 
-box part_0 at=0,4.95,-6.6 size=3.6,0.04,0.3
-box part_1 at=0,4.95,-2.2 size=3.6,0.04,0.3
-box part_2 at=0,4.95,2.2 size=3.6,0.04,0.3
-box part_3 at=0,4.95,6.6 size=3.6,0.04,0.3
 box part_4 at=3.93,3.9,0 size=0.06,0.1,16
-combine strips of=part_0,part_1,part_2,part_3,part_4
+combine strips of=part_4
 apply material of=strips material=strip
 
 combine all of=raws,grounds,darks,trims,strips

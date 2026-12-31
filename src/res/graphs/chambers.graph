@@ -1,6 +1,6 @@
-# the level: home, seven chambers and the way back, each a file of its own, and the passages between them. North is +z, metres
+# the level: an office, the first seven chambers and the main hub after them, each a file of its own, and the passages between them. North is +z, metres
 level chambers
-graph file=home at=0,0,-20
+graph file=office at=0,0,-20
 room passage at=0,0,-11.5 size=2.5,3,3
 build look from=passage_look at=0,0,-11.5
 way at=0,0,-11.5
@@ -36,9 +36,9 @@ graph file=tower at=0,3.5,122
 room passage at=-4.5,9.5,130.5 size=2.5,3,3
 build look from=passage_look at=-4.5,9.5,130.5
 way at=-4.5,9.5,130.5
-graph file=finish at=-4.5,9.5,137
+graph file=hub at=-4.5,9.5,139
 # through both walls of each
-doorway at=0,0,-13.5 size=1.8,2.4,1.4
+doorway at=0,0,-13.5 size=1.1,2.15,1.4
 doorway at=0,0,-9.5 size=1.8,2.4,1.4
 doorway at=-1.5,0,9.5 size=1.8,2.4,1.4
 doorway at=-1.5,0,13.5 size=1.8,2.4,1.4
@@ -55,3 +55,20 @@ doorway at=-3,3.5,111.5 size=1.8,2.4,1.4
 doorway at=-3,3.5,115.5 size=1.8,2.4,1.4
 doorway at=-4.5,9.5,128.5 size=1.8,2.4,1.4
 doorway at=-4.5,9.5,132.5 size=1.8,2.4,1.4
+# a frame in each but the office's
+build frame from=gate_frame at=0,0,-9.5
+build frame from=gate_frame at=-1.5,0,9.5
+build frame from=gate_frame at=-1.5,0,13.5
+build frame from=gate_frame at=-2.5,0,26.5
+build frame from=gate_frame at=-2.5,0,30.5
+build frame from=gate_frame at=0,3.5,43.5
+build frame from=gate_frame at=0,3.5,50.5
+build frame from=gate_frame at=0,3.5,54.5
+build frame from=gate_frame at=0,3.5,75.5
+build frame from=gate_frame at=0,3.5,79.5
+build frame from=gate_frame at=-2.5,3.5,92.5
+build frame from=gate_frame at=-2.5,3.5,96.5
+build frame from=gate_frame at=-3,3.5,111.5
+build frame from=gate_frame at=-3,3.5,115.5
+build frame from=gate_frame at=-4.5,9.5,128.5
+build frame from=gate_frame at=-4.5,9.5,132.5

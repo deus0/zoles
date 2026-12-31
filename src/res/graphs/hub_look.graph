@@ -1,6 +1,6 @@
-# where they start, and come back to
+# the main hub
 #  thin, and not solid: what is walked on and shot at is its level's
-build home_look
+build hub_look
 texture concrete from=concrete seed=3
 material raw texture=concrete brightness=1.1 color=255,232,200
 material dark texture=concrete color=150,154,166
@@ -13,6 +13,7 @@ box part_1 at=6.98,0,0 size=0.04,5.5,12
 box part_2 at=0,0,-5.98 size=13.92,5.5,0.04
 box part_3 at=0,0,5.98 size=13.92,5.5,0.04
 cut of=part_3 at=0,0,6 size=1.8,2.4,1
+cut of=part_0 at=-7,1.5,-1 size=1,1.4,3.2
 combine raws of=part_0,part_1,part_2,part_3
 uv mapping of=raws as=box size=2
 apply material of=raws material=raw
@@ -64,13 +65,10 @@ box part_5 at=0,2.1,-5.8 size=1.4,0.2,0.36
 combine trims of=part_0,part_1,part_2,part_3,part_4,part_5
 apply material of=trims material=trim
 
-box part_0 at=0,5.45,-3.867 size=6.3,0.04,0.3
-box part_1 at=0,5.45,0 size=6.3,0.04,0.3
-box part_2 at=0,5.45,3.867 size=6.3,0.04,0.3
 box part_3 at=0,2.62,-5.95 size=1.6,0.06,0.06
 box part_4 at=-6.93,3.4,0 size=0.06,0.1,9
 box part_5 at=6.93,3.4,0 size=0.06,0.1,9
-combine strips of=part_0,part_1,part_2,part_3,part_4,part_5
+combine strips of=part_3,part_4,part_5
 apply material of=strips material=strip
 
 combine all of=raws,grounds,darks,trims,strips

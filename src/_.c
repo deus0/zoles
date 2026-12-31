@@ -1,4 +1,4 @@
-// zoles: two small robots from home through seven chambers of portals, plates and crates. One is played and the other a pal, or two play side by side
+// zoles: two small robots from an office through seven chambers of portals, plates and crates to a hub. One is played and the other a pal, or two play side by side
 //  - the chambers are node graphs (res/graphs, doc/modules/levels.md in the engine), what's in them is the engine's levels, portals and hands
 //  make run
 #include "set/_.c"
@@ -16,13 +16,14 @@ static void process_launch_zoles(iter* it) {
     for (int i = 0; i < it->count; i++) {
         char* argv[3];
         if (launch_argument(world, it->entities[i], zox_lookup(world, "zoxgame"), argv)) {
+            zoles_plays = 1;
             if (!strcmp(argv[1], "--alone")) {
                 zoles_alone = 1;
             } else if (!strcmp(argv[1], "--level")) {
                 snprintf(zoles_level, sizeof(zoles_level), "%s", argv[2]);
             } else if (!strcmp(argv[1], "--friend")) {
                 snprintf(zoles_friend, sizeof(zoles_friend), "%s", argv[2]);
-            } else {
+            } else if (!strcmp(argv[1], "--says")) {
                 zoles_says_to(world, argv[2]);
             }
         }
@@ -32,12 +33,13 @@ static void process_launch_zoles(iter* it) {
 void import_zoxgame(ecs* world) {
     zox_module(zoxgame);
     game_name = "zoles";
-    zox_launch_help("Game", "        --alone             one robot, no pal\n"
+    zox_launch_help("Game", "        --play              straight in, no menu, as each of these does\n"
+        "        --alone             one robot, no pal\n"
         "        --level <name>      another level of res/graphs, gallery: its concrete walls\n"
         "        --friend <file>     the pal goes by the orders written there, what it senses is written to <file>.sees\n"
         "        --says <file>       what's going on written there, for play from a script\n");
-    static const char* launch_args[] = { "--alone", "--level", "--says", "--friend" };
-    spawn_launch_args(world, zox_lookup(world, "zoxgame"), launch_args, 4);
+    static const char* launch_args[] = { "--play", "--alone", "--level", "--says", "--friend" };
+    spawn_launch_args(world, zox_lookup(world, "zoxgame"), launch_args, 5);
     zox_on_add(process_launch_zoles, [none] args.ArgInvoke);
 #ifdef zox_tests
     zox_tsts_zoles();
@@ -48,6 +50,10 @@ void import_zoxgame(ecs* world) {
     portal_snap = 0;        // they open where they're shot
     render_sun_light = float3_single(0.55f);
     render_ambient_light = float3_single(0.55f);
+    main_menu_camera_position = float3_add(menu_scene_at, menu_camera_at);
+    main_menu_camera_rotation = builder_rotation(menu_camera_turn);
+    main_menu_alignment = zox_alignment_left;
+    main_menu_anchor = (float2) { 0.06f, 0.5f };
     zox_components_zoles(world);
     spawn_actions_zoles(world);
     zox_systems_zoles(world);

@@ -1,5 +1,6 @@
 #include "start.c"
 #include "pal.c"
+#include "gun.c"
 
 static void zox_systems_zoles(ecs* world) {
     // main thread: it spawns
@@ -8,6 +9,12 @@ static void zox_systems_zoles(ecs* world) {
         zoxp_spawn,
         [in] players.PlayerState,
         [none] players.Player
+    );
+    // main thread: it spawns
+    zox_system_1(
+        robot_gun_system,
+        zoxp_spawn,
+        [in] zoxgame.GunBand
     );
     // main thread: one told to says things and shoots
     zox_system_1(

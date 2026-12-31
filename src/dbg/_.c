@@ -40,8 +40,8 @@ static void zoles_says_write(ecs* world, const char* path) {
         fprintf(file, "plate chamber %i %s %s\n", zox_getv(e, LevelSection), zox_has(e, SwitchAll) ? "all" : zox_has(e, SwitchCrate) ? "crate" : "any", zox_has(e, SwitchOn) ? "on" : "off");
     zox_each_end();
     zox_each_begin(LevelRise);
-        fprintf(file, "%s chamber %i power %i up %.2f\n", zox_has(e, LevelLift) ? "lift" : "door", zox_getv(e, LevelSection), zox_has(e, LevelPowered),
-            zox_getv(e, Position3D).y - zox_getv(e, LevelRest).y);
+        fprintf(file, "%s chamber %i power %i open %.2f\n", zox_has(e, LevelLift) ? "lift" : "door", zox_getv(e, LevelSection), zox_has(e, LevelPowered),
+            zox_getv(e, LevelPhase));
     zox_each_end();
     zox_each_begin(Portal);
         const float3 at = zox_getv(e, Position3D), out = float4_rotate_float3(zox_getv(e, Rotation3D), (float3) { 0, 0, 1 });

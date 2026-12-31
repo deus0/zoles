@@ -1,3 +1,5 @@
+#include "gun.c"
 #include "robot.c"
 #include "pal.c"
 #include "actions.c"
+#include "menu.c"

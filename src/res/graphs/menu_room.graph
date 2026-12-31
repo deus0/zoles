@@ -1,0 +1,60 @@
+# the corner the menu's desk stands in: poured concrete, a tall white cabinet, a dark screen on the wall, a lamp that's on
+#  what's to the west is on the right of who sits at the desk
+build menu_room
+texture concrete from=concrete seed=7
+material raw texture=concrete brightness=1 color=255,214,130
+material ground texture=concrete color=120,104,84
+material white color=236,206,140
+material trim color=52,44,38
+material stripe color=206,104,44
+material screen color=20,22,24
+material letters color=236,150,50 glow=0.2
+material lamp color=255,206,96 glow=0.25
+material glass color=60,200,170 glow=0.2
+
+box back at=0,0,0.55 size=5,3,0.1
+box side at=-1.3,0,-0.75 size=0.1,3,2.6
+box other at=2.4,0,-0.75 size=0.1,3,2.6
+combine walls of=back,side,other
+uv mapping of=walls as=box size=1.2
+apply material of=walls material=raw
+box floor at=0,-0.05,-0.75 size=5,0.05,2.6
+uv mapping of=floor as=box size=1.2
+apply material of=floor material=ground
+box pillar at=-1.18,0,0.42 size=0.16,3,0.18 bevel=0.03
+apply material of=pillar material=trim
+
+box cabinet at=1.4,0,0.18 size=0.66,2.3,0.6 bevel=0.09
+apply material of=cabinet material=white
+box band at=1.4,0.9,-0.125 size=0.1,0.75,0.012
+box band_other at=1.24,0.9,-0.125 size=0.025,0.75,0.012
+combine bands of=band,band_other
+apply material of=bands material=stripe
+combine cabinets of=cabinet,bands
+
+box frame at=-0.24,1.42,0.49 size=0.66,0.36,0.03 bevel=0.008
+apply material of=frame material=trim
+box glassy at=-0.24,1.44,0.474 size=0.61,0.31,0.004
+apply material of=glassy material=screen
+box line at=-0.03,1.7,0.47 size=0.14,0.007,0.002
+box line_long at=-0.13,1.685,0.47 size=0.34,0.007,0.002
+box line_mid at=-0.08,1.67,0.47 size=0.24,0.007,0.002
+combine lines of=line,line_long,line_mid
+repeat of=lines count=5 at=0,-0.048,0
+apply material of=lines material=letters
+
+revolve dome at=0.42,0.745,0.18 points=0,0,0.13,0,0.135,0.02,0.125,0.07,0.1,0.12,0.06,0.15,0,0.16 sides=28
+recalculate normals of=dome angle=60
+apply material of=dome material=lamp
+cylinder foot at=0.42,0.738,0.18 size=0.3,0.014,0.3 sides=24
+cylinder knob at=0.42,0.9,0.18 size=0.03,0.02,0.03 sides=12
+tube aerial points=0.5,0.8,0.24,0.53,1.2,0.26 thick=0.005 sides=6
+combine darks of=foot,knob,aerial
+apply material of=darks material=trim
+box dial at=0.415,0.775,0.052 size=0.09,0.035,0.012 bevel=0.004
+apply material of=dial material=glass
+
+combine all of=walls,floor,pillar,cabinets,frame,glassy,lines,dome,darks,dial
+bake light of=all size=0.2 reach=0.7
+generate mesh room of=all
+spawn mesh of=room

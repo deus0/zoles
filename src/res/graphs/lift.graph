@@ -8,11 +8,11 @@ build panels from=lift_panels at=0,0,0 portals=yes
 box ledge at=0,0,4 size=12,3.5,4
 box screen at=3,3.5,2.3 size=3.4,2.8,0.2
 # (sunk in the floor, to walk onto)
-lift at=-3,-0.17,0.9 size=2,0.2,2 rise=3.47 seconds=3
-switch hold at=4,0,-4
+lift at=-3,-0.17,0.9 size=2,0.2,2 rise=3.47 seconds=3 look=lift_platform frame=lift_frame
+switch hold at=4,0,-4 look=plate_pad frame=plate_frame
 crate alone=yes at=2,0,-3 size=0.4,0.4,0.4
-switch goal at=0,3.5,4.6 size=1.8,0.06,1.8 signal=2 by=all stays=yes
-door at=0,3.5,6.25 size=1.8,2.4,0.3 signal=2
+switch goal at=0,3.5,4.6 size=1.8,0.06,1.8 signal=2 by=all stays=yes look=plate_pad frame=plate_frame
+door at=0,3.5,6.25 size=1.8,2.4,0.3 signal=2 seconds=1.1 slide=1.15 look=gate_leaf
 spawn at=-3.2,0,-4.8
 spawn at=-1.8,0,-4.8
 way at=-2.5,0,-5
@@ -23,3 +23,9 @@ way at=-4.6,0,-3
 way at=-3,3.5,3.5
 way at=0,3.5,3.4
 way at=3,3.5,4.4
+# what hangs in it
+build light from=ceiling_light at=0,7.95,-3.867
+build light from=ceiling_light at=0,7.95,0
+build light from=ceiling_light at=0,7.95,3.867
+build monitor from="wall_monitor seed=3" at=2,5.3,5.96
+build camera from=camera at=5.96,5.6,-2 turn=90

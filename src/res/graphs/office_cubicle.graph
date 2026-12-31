@@ -1,0 +1,17 @@
+# low cloth walls round a desk that looks north: along its back, and beside it to the aisle (side=1 its east, -1 its west)
+build office_cubicle
+value side=1 high=1.3
+material cloth color=140,156,146 brightness=1.25
+material rail color=70,70,70
+box back at=0,0,0.5 size=3.6,$high,0.06
+box wing at=1.78*$side,0,-0.05 size=0.06,$high,1.1
+combine cloths of=back,wing
+apply material of=cloths material=cloth
+box back_rail at=0,$high,0.5 size=3.64,0.03,0.08
+box wing_rail at=1.78*$side,$high,-0.05 size=0.08,0.03,1.14
+combine rails of=back_rail,wing_rail
+apply material of=rails material=rail
+combine all of=cloths,rails
+bake light of=all size=0.6 reach=0.5
+generate mesh cubicle of=all
+spawn mesh of=cubicle

@@ -9,8 +9,21 @@ static void zoles_realm_event(iter* it) {
     }
 }
 
-// the player's state changed: the ui it plays with
+// the player's state changed: the ui it plays with, and nothing behind a menu that's gone
 static void zoles_player_event(iter* it) {
+    zox_sys_world();
+    zox_sys_begin();
+    zox_sys_in(PlayerState);
+    for (int i = 0; i < it->count; i++) {
+        zox_sys_i(PlayerState, state);
+        if (state->value == zox_player_state_playing) {
+            entity_array_d* scenes = zox_each_collect(world, zox_id(MenuScene));
+            for (size_t j = 0; j < scenes->size; j++) {
+                zox_delete(scenes->data[j]);
+            }
+            dispose_entity_array_d(scenes);
+        }
+    }
     player_state_each(it, player_state_crosshair);
     player_state_each(it, player_state_touch_ui);
 }

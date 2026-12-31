@@ -14,20 +14,9 @@ Its orders are lines added to <file>, done one after another, a new `now` first 
 #define friend_sight 20.0f          // metres
 #define friend_hearing 8.0f
 #define friend_eyes 0.4f            // of its height over its middle
-#define friend_orders_most 16
 #define friend_gives_up 14.0        // seconds an order takes at most
 #define friend_aims 0.3             // seconds from turning to it to shooting
 #define friend_shoots 1.2           // and all of it: a gun takes a moment, aimed yet
-
-typedef struct {
-    char words[friend_orders_most][96];
-    int count;
-    long read;                      // bytes of its file so far
-    double began;                   // when it began the first of them
-    byte step;
-    char did[128], how[48];
-} friend_mind;
-static friend_mind friend_orders;
 
 static void friend_done(const char* how) {
     friend_mind* f = &friend_orders;
@@ -150,8 +139,8 @@ static void friend_writes(const pal_mind* m, const float3 position) {
         friend_senses(file, world, eyes, e, what, float3_add(zox_getv(e, LevelRest), (float3) { 0, 0.1f, 0 }), 0, 0);
     zox_each_end();
     zox_each_begin(LevelRise);
-        snprintf(what, sizeof(what), "%s chamber %i up %.1f", zox_has(e, LevelLift) ? "lift" : "door", zox_getv(e, LevelSection),
-            zox_getv(e, Position3D).y - zox_getv(e, LevelRest).y);
+        snprintf(what, sizeof(what), "%s chamber %i open %.1f", zox_has(e, LevelLift) ? "lift" : "door", zox_getv(e, LevelSection),
+            zox_getv(e, LevelPhase));
         friend_senses(file, world, eyes, e, what, zox_getv(e, LevelRest), 0.5f, 0);
     zox_each_end();
     zox_each_begin(Portal);

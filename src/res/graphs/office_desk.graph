@@ -1,0 +1,9 @@
+# a place in the office: low cloth walls and a desk that looks north, its chair and all that's on it. side=1 has the aisle to its east, -1 to its west. cake=1: nobody's desk, with a cake on it
+build office_desk
+value side=1 screens=1 seed=2 away=0.55 mug=196,60,50 cake=0
+graph file=office_cubicle side=$side
+graph file=workstation screens=$screens seed=$seed away=$away mug=$mug if=less($cake,1)
+graph file=desk if=$cake
+graph file=monitor at=-0.1,0.74,0.15 turn=0,7,0 if=$cake
+graph file=chair at=-0.1,0,-0.75 turn=0,12,0 if=$cake
+graph file=cake at=-0.52,0.74,-0.05 if=$cake

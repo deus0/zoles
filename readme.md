@@ -1,6 +1,6 @@
 # ZOLES
 
-A first person puzzle game of portals, plates and crates made with [zox](https://github.com/deus0/zox). Two small robots leave home, go through seven chambers and need each other to: you and a pal, or two of you on one screen. The arch at home opens once they've all been done, and leads back from the end. Its rooms are bare concrete, made by node graphs.
+A first person puzzle game of portals, plates and crates made with [zox](https://github.com/deus0/zox). Two robots leave home, go through seven chambers and need each other to: you and a pal, or two of you on one screen. The arch at home opens once they've all been done, and leads back from the end. Its rooms are bare concrete, made by node graphs.
 
 - A door opens once every robot is on its chamber's green plate
 - Portals open on the white tiles only. Each robot has a pair of its own, and anyone can go through either

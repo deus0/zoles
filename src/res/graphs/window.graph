@@ -11,10 +11,10 @@ box bar at=0.6,0.9,0 size=0.05,1.3,0.05
 box bar at=1,0.9,0 size=0.05,1.3,0.05
 box bar at=1.4,0.9,0 size=0.05,1.3,0.05
 box bar at=1.8,0.9,0 size=0.05,1.3,0.05
-crate at=3.8,0,3 size=0.4,0.4,0.4
-switch weight at=3,0,-3.5 by=crate stays=yes
-switch goal at=-3,0,4.5 size=1.8,0.06,1.8 by=all stays=yes
-door at=-3,0,7.25 size=1.8,2.4,0.3
+crate at=3.8,0,3 size=0.4,0.4,0.4 look=crate
+switch weight at=3,0,-3.5 by=crate stays=yes look=plate_pad frame=plate_frame
+switch goal at=-3,0,4.5 size=1.8,0.06,1.8 by=all stays=yes look=plate_pad frame=plate_frame
+door at=-3,0,7.25 size=1.8,2.4,0.3 seconds=1.1 slide=1.15 look=gate_leaf
 spawn at=-3.3,0,-5.8
 spawn at=-1.7,0,-5.8
 way at=-2.5,0,-5.8
@@ -23,3 +23,6 @@ way at=1,0,-3.5
 way at=1.2,0,4.5
 way at=3,0,4.2
 way at=-3,0,4.5
+# a screen beside the way out, a camera
+build monitor from="wall_monitor seed=6" at=-1.3,1.9,6.96
+build camera from=camera at=1.2,4.1,6.96
