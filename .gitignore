@@ -2,3 +2,4 @@
 *.h
 # pictures, sounds and other outputs to look at
 /out
+/ref
