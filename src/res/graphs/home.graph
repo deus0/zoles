@@ -1,0 +1,11 @@
+# where they start, and are again once it's all done: the arch on its south wall is shut till then
+level home
+place at=0,0,0
+room at=0,0,0 size=14,5.5,12
+build look from=home_look at=0,0,0
+portal back at=0,0,-5.93 size=1.2,2,0
+spawn at=-0.8,0,-3
+spawn at=0.8,0,-3
+way at=0,0,-4.6
+way at=0,0,0
+way at=0,0,4.8

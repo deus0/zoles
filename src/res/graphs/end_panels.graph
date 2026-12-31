@@ -1,0 +1,18 @@
+# the hall halfway: what takes portals, white tiles
+build end_panels
+texture tiles from=panel
+material white texture=tiles brightness=1.25
+
+box panel_0 at=-2.97,0,0 size=0.06,4,6
+box panel_1 at=2.97,0,0 size=0.06,4,6
+box panel_2 at=0,0,-2.97 size=5.88,4,0.06
+box panel_3 at=0,0,2.97 size=5.88,4,0.06
+box panel_4 at=0,3.94,0 size=5.88,0.06,5.88
+box panel_5 at=0,0,0 size=5.88,0.02,5.88
+cut of=panel_2 at=0,0,-3 size=1.8,2.4,1
+cut of=panel_3 at=0,0,3 size=1.8,2.4,1
+combine all of=panel_0,panel_1,panel_2,panel_3,panel_4,panel_5
+uv mapping of=all as=box size=1
+apply material of=all material=white
+generate mesh whole of=all
+spawn mesh of=whole

@@ -1,0 +1,23 @@
+# a concrete wall 4 metres wide and 4 high with an arched doorway, and round windows by it
+build concrete_arch
+texture concrete from=concrete seed=6
+material raw texture=concrete brightness=1.15
+material dark texture=concrete color=150,154,166
+
+box wall size=4,4,0.5
+cut of=wall size=1.6,2.7,0.7 shape=arch
+uv mapping of=wall as=box size=2
+apply material of=wall material=raw
+cut of=wall at=-1.4,2.6,0 size=0.6,0.6,1 shape=round
+apply material of=wall faces=last material=dark
+cut of=wall at=1.4,2.6,0 size=0.6,0.6,1 shape=round
+apply material of=wall faces=last material=dark
+box plinth size=4,0.3,0.7
+box coping at=0,3.85,0 size=4,0.15,0.7
+combine edges of=plinth,coping
+cut of=edges size=1.66,2.4,2
+apply material of=edges material=dark
+combine all of=wall,edges
+bake light of=all size=0.25
+generate mesh whole of=all
+spawn mesh of=whole

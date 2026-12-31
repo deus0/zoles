@@ -1,0 +1,7 @@
+# what takes portals: clean white tiles, a thin joint round each
+texture panel size=64 tile=1
+fill color=226,230,234
+specks color=226,230,234 light=-0.03 count=6 width=2
+vary amount=3
+box joint color=128,136,146 position=0,0 size=128,2
+box joint side color=128,136,146 position=0,0 size=2,128

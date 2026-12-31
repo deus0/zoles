@@ -1,0 +1,26 @@
+# a concrete wall 4 metres wide and 4 high: two sunken panels, a plinth, a coping and a light strip under it
+build concrete_wall
+texture concrete from=concrete seed=2
+material raw texture=concrete brightness=1.15
+material dark texture=concrete color=150,154,166
+material sunk texture=concrete color=205,212,226
+material strip color=255,176,72 glow=0.8
+
+box wall size=4,4,0.4
+uv mapping of=wall as=box size=2                        # a panel of concrete is 2 metres
+apply material of=wall material=raw
+cut of=wall at=-1,0.6,-0.2 size=1.5,2.5,0.16            # what a cut makes is its last
+apply material of=wall faces=last material=sunk
+cut of=wall at=1,0.6,-0.2 size=1.5,2.5,0.16
+apply material of=wall faces=last material=sunk
+cut of=wall at=0,3.4,-0.2 size=3.5,0.12,0.12
+apply material of=wall faces=last material=strip
+
+box plinth size=4,0.3,0.6
+box coping at=0,3.85,0 size=4,0.15,0.6
+combine edges of=plinth,coping
+apply material of=edges material=dark
+combine all of=wall,edges
+bake light of=all size=0.25                             # dark corners, and the sun's shadows
+generate mesh whole of=all
+spawn mesh of=whole

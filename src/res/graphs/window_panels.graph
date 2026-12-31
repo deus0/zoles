@@ -1,0 +1,12 @@
+# the sixth chamber: a wall across it with a barred window: what takes portals, white tiles
+build window_panels
+texture tiles from=panel
+material white texture=tiles brightness=1.25
+
+box panel_0 at=-4.95,0,-3 size=0.1,3,4
+box panel_1 at=1.2,0,6.95 size=3.4,3.4,0.1
+combine all of=panel_0,panel_1
+uv mapping of=all as=box size=1
+apply material of=all material=white
+generate mesh whole of=all
+spawn mesh of=whole

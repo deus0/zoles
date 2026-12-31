@@ -1,0 +1,27 @@
+# a concrete wall 4 metres wide and 4 high with a window to see and shoot through, bars across it
+build concrete_window
+texture concrete from=concrete seed=9
+material raw texture=concrete brightness=1.15
+material dark texture=concrete color=150,154,166
+material metal color=96,104,116
+
+box wall size=4,4,0.4
+cut of=wall at=0,1.2,0 size=2.4,1.4,1
+uv mapping of=wall as=box size=2
+apply material of=wall material=raw
+
+box sill at=0,1.08,0 size=2.7,0.14,0.62
+box plinth size=4,0.3,0.6
+box coping at=0,3.85,0 size=4,0.15,0.6
+combine edges of=sill,plinth,coping
+apply material of=edges material=dark
+combine all of=wall,edges
+bake light of=all size=0.25                             # dark corners, and the sun's shadows
+generate mesh whole of=all
+spawn mesh of=whole
+
+cylinder bar size=0.06,1.4,0.06 sides=10
+recalculate normals of=bar angle=50
+apply material of=bar material=metal
+generate mesh bars of=bar
+array across of=bars at=-0.9,1.2,0 count=4,1,1 spacing=0.6,0,0

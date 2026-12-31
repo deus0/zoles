@@ -1,0 +1,28 @@
+# 5: two plates and a crate for each, one of them behind a door that's only open while its plate's stood on
+level store
+place at=0,0,0
+room at=0,0,0 size=12,5.5,12
+build look from=store_look at=0,0,0
+box store side at=2.15,0,3.5 size=0.3,5.5,5
+box store front at=4,0,1.15 size=4,5.5,0.3
+doorway store at=4,0,1.15 size=1.8,2.4,1
+door store at=4,0,1.15 size=1.8,2.4,0.24 signal=1
+switch hold at=-4,0,-3 signal=1
+crate at=-4,0,3 size=0.4,0.4,0.4
+crate at=4,0,4 size=0.4,0.4,0.4
+crate alone=yes at=2,0,-4 size=0.4,0.4,0.4
+switch weight at=-3.2,0,0.8 signal=2 by=crate stays=yes
+switch weight other at=-0.8,0,0.8 signal=2 by=crate stays=yes
+switch goal at=-2.5,0,4 size=1.8,0.06,1.8 signal=2 by=all stays=yes
+door at=-2.5,0,6.25 size=1.8,2.4,0.3 signal=2
+spawn at=-0.8,0,-4.5
+spawn at=0.8,0,-4.5
+way at=0,0,-4.5
+way at=-4,0,-1.2
+way at=-2,0,-1
+way at=0.6,0,-0.6
+way at=4,0,-0.4
+way at=4,0,2.6
+way at=-4.9,0,1.8
+way at=-2.5,0,2.6
+way at=0.8,0,2.6

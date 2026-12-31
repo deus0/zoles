@@ -1,0 +1,77 @@
+# the sixth chamber: a wall across it with a barred window
+#  thin, and not solid: what is walked on and shot at is its level's
+build window_look
+texture concrete from=concrete seed=17
+material raw texture=concrete brightness=1.1 color=226,240,226
+material dark texture=concrete color=150,154,166
+material ground texture=concrete color=176,180,190
+material trim color=110,150,96
+material strip color=220,255,214 glow=0.9
+
+box part_0 at=-4.98,0,0 size=0.04,5,14
+box part_1 at=4.98,0,0 size=0.04,5,14
+box part_2 at=0,0,-6.98 size=9.92,5,0.04
+box part_3 at=0,0,6.98 size=9.92,5,0.04
+box part_4 at=0,0,-0.17 size=9.9,5,0.04
+box part_5 at=0,0,0.17 size=9.9,5,0.04
+cut of=part_2 at=-2.5,0,-7 size=1.8,2.4,1
+cut of=part_3 at=-3,0,7 size=1.8,2.4,1
+cut of=part_4 at=1,0.9,-0.17 size=2.4,1.3,1
+cut of=part_5 at=1,0.9,0.17 size=2.4,1.3,1
+combine raws of=part_0,part_1,part_2,part_3,part_4,part_5
+uv mapping of=raws as=box size=2
+apply material of=raws material=raw
+
+box part_0 at=0,0,-3.6 size=9.9,0.015,6.8
+box part_1 at=0,0,3.6 size=9.9,0.015,6.8
+combine grounds of=part_0,part_1
+uv mapping of=grounds as=box size=2
+apply material of=grounds material=ground
+
+box part_0 at=0,4.7,-6.8 size=9.9,0.3,0.3
+box part_1 at=0,4.7,-3.4 size=9.9,0.3,0.3
+box part_2 at=0,4.7,0 size=9.9,0.3,0.3
+box part_3 at=0,4.7,3.4 size=9.9,0.3,0.3
+box part_4 at=0,4.7,6.8 size=9.9,0.3,0.3
+box part_5 at=-4.95,4.8,0 size=0.1,0.2,14
+box part_6 at=4.95,4.8,0 size=0.1,0.2,14
+box part_7 at=-4.96,0,0 size=0.08,0.25,14
+box part_8 at=4.96,0,0 size=0.08,0.25,14
+box part_9 at=-4.23,0,-6.96 size=1.38,0.25,0.08
+box part_10 at=1.73,0,-6.96 size=6.38,0.25,0.08
+box part_11 at=-4.48,0,6.96 size=0.88,0.25,0.08
+box part_12 at=1.48,0,6.96 size=6.88,0.25,0.08
+box part_13 at=1,0.78,0 size=2.7,0.12,0.62
+box part_14 at=1,2.2,0 size=2.7,0.12,0.5
+box part_15 at=-2.6,0,-0.22 size=4.7,0.25,0.08
+box part_16 at=-4.935,0,-5.05 size=0.13,3.1,0.1
+box part_17 at=-4.935,0,-0.95 size=0.13,3.1,0.1
+box part_18 at=-4.935,3,-3 size=0.13,0.1,4
+box part_19 at=2.95,0,6.935 size=0.1,3.5,0.13
+box part_20 at=-0.55,0,6.935 size=0.1,3.5,0.13
+box part_21 at=1.2,3.4,6.935 size=3.4,0.1,0.13
+combine darks of=part_0,part_1,part_2,part_3,part_4,part_5,part_6,part_7,part_8,part_9,part_10,part_11,part_12,part_13,part_14,part_15,part_16,part_17,part_18,part_19,part_20,part_21
+uv mapping of=darks as=box size=2
+apply material of=darks material=dark
+
+box part_0 at=-3.47,0,-6.93 size=0.14,2.54,0.14
+box part_1 at=-1.53,0,-6.93 size=0.14,2.54,0.14
+box part_2 at=-2.5,2.4,-6.93 size=1.8,0.14,0.14
+box part_3 at=-3.97,0,6.93 size=0.14,2.54,0.14
+box part_4 at=-2.03,0,6.93 size=0.14,2.54,0.14
+box part_5 at=-3,2.4,6.93 size=1.8,0.14,0.14
+combine trims of=part_0,part_1,part_2,part_3,part_4,part_5
+apply material of=trims material=trim
+
+box part_0 at=0,4.95,-5.1 size=4.5,0.04,0.3
+box part_1 at=0,4.95,-1.7 size=4.5,0.04,0.3
+box part_2 at=0,4.95,1.7 size=4.5,0.04,0.3
+box part_3 at=0,4.95,5.1 size=4.5,0.04,0.3
+box part_4 at=4.93,3.4,0 size=0.06,0.1,12
+combine strips of=part_0,part_1,part_2,part_3,part_4
+apply material of=strips material=strip
+
+combine all of=raws,grounds,darks,trims,strips
+bake light of=all size=0.5 ground=no
+generate mesh whole of=all
+spawn mesh of=whole solid=no

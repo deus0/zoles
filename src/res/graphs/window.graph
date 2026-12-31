@@ -1,0 +1,25 @@
+# 6: a wall across with a window in it: a portal goes through between its bars, and a robot after it. The crate's in there, its plate out here
+level window
+place at=0,0,0
+room at=0,0,0 size=10,5,14
+build look from=window_look at=0,0,0
+build panels from=window_panels at=0,0,0 portals=yes
+box across at=0,0,0 size=10,5,0.3
+doorway window at=1,0.9,0 size=2.4,1.3,1
+box bar at=0.2,0.9,0 size=0.05,1.3,0.05
+box bar at=0.6,0.9,0 size=0.05,1.3,0.05
+box bar at=1,0.9,0 size=0.05,1.3,0.05
+box bar at=1.4,0.9,0 size=0.05,1.3,0.05
+box bar at=1.8,0.9,0 size=0.05,1.3,0.05
+crate at=3.8,0,3 size=0.4,0.4,0.4
+switch weight at=3,0,-3.5 by=crate stays=yes
+switch goal at=-3,0,4.5 size=1.8,0.06,1.8 by=all stays=yes
+door at=-3,0,7.25 size=1.8,2.4,0.3
+spawn at=-3.3,0,-5.8
+spawn at=-1.7,0,-5.8
+way at=-2.5,0,-5.8
+way at=-2.5,0,-3
+way at=1,0,-3.5
+way at=1.2,0,4.5
+way at=3,0,4.2
+way at=-3,0,4.5

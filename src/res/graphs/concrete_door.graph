@@ -1,0 +1,25 @@
+# a concrete wall 4 metres wide and 4 high with a doorway, 1.8 by 2.4, and a frame round it
+build concrete_door
+texture concrete from=concrete seed=5
+material raw texture=concrete brightness=1.15
+material dark texture=concrete color=150,154,166
+material trim color=90,130,200
+
+box wall size=4,4,0.4
+cut of=wall size=1.8,2.4,1
+uv mapping of=wall as=box size=2
+apply material of=wall material=raw
+
+box edges size=4,0.3,0.6
+box coping at=0,3.85,0 size=4,0.15,0.6
+combine edge of=edges,coping
+cut of=edge size=2.1,2.4,2
+apply material of=edge material=dark
+
+box frame size=2.1,2.55,0.56
+cut of=frame at=0,-0.5,0 size=1.76,2.88,1               # a little inside the doorway
+apply material of=frame material=trim
+combine all of=wall,edge,frame
+bake light of=all size=0.25                             # dark corners, and the sun's shadows
+generate mesh whole of=all
+spawn mesh of=whole

@@ -1,0 +1,26 @@
+# 4: a pit too wide to jump. Fallen into a portal down there, one comes flying out of the wall over it. The plate across raises a bridge
+level fling
+place at=0,0,0
+room at=0,-3.5,0 size=14,10.5,20
+build look from=fling_look at=0,0,0
+build panels from=fling_panels at=0,0,0 portals=yes
+box start at=0,-3.5,-7.5 size=14,3.5,5
+box across at=0,-3.5,5 size=14,3.5,10
+box landing at=-6.35,-3.5,-4.25 size=1.3,3.5,1.5
+box ramp at=-1.7,-1.959,-4.25 size=8.73,0.2,1.5 tilt=-23.63
+box hanging at=4.9,2.4,-5.15 size=4,4.6,0.22
+# (a bridge from the landing, down in the pit till then)
+door bridge at=-6.35,-3.49,-1.75 size=1.2,0.2,3.5 signal=1 rise=3.29 seconds=2.5
+switch across at=4.5,0,4 size=1.8,0.06,1.8 signal=1 stays=yes
+switch goal at=0,0,7.6 size=1.8,0.06,1.8 signal=2 by=all stays=yes
+door at=0,0,10.25 size=1.8,2.4,0.3 signal=2
+spawn at=-0.8,0,-8
+spawn at=0.8,0,-8
+way at=0,0,-8
+way at=-6.2,0,-6.2
+way at=-6.35,0,-4.2
+way at=-6.35,0,1
+way at=0,0,4
+way at=0,0,7.6
+way pit at=2.6,-3.5,-4.2
+way pit at=0,-3.5,-1.5

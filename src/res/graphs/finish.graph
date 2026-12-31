@@ -1,0 +1,12 @@
+# the end: both on its plate, and the arch leads back home
+level finish
+place at=0,0,0
+room at=0,0,0 size=8,5,8
+build look from=finish_look at=0,0,0
+switch goal at=0,0,0.6 size=1.8,0.06,1.8 by=all stays=yes
+portal back at=0,0,3.93 size=1.2,2,0 turn=180 signal=1
+spawn at=-0.8,0,-2.5
+spawn at=0.8,0,-2.5
+way at=0,0,-2.6
+way at=0,0,0.6
+way at=0,0,2.7

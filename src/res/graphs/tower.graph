@@ -1,0 +1,22 @@
+# 7: up two floors by portals. A plate lifts the shutter off the top one's panel, and the way up is for one: the other's fetched from there
+level tower
+place at=0,0,0
+room at=0,0,0 size=12,11,12
+build look from=tower_look at=0,0,0
+build panels from=tower_panels at=0,0,0 portals=yes
+box first at=4.5,0,0 size=3,2.5,12
+box second at=-4.5,5.6,0 size=3,0.4,12
+door shutter at=-5.72,6,-1 size=0.12,3.5,4.2 signal=1 rise=3.6 seconds=1.5
+switch shutter at=-1.5,0,2.5 signal=1 stays=yes
+switch goal at=-4.5,6,3.6 size=1.8,0.06,1.8 signal=2 by=all stays=yes
+door at=-4.5,6,6.25 size=1.8,2.4,0.3 signal=2
+spawn at=-3.8,0,-4.5
+spawn at=-2.2,0,-4.5
+way at=-3,0,-4.6
+way at=1,0,-4
+way at=-1.5,0,0
+way at=-1.5,0,2.5
+way at=4.4,2.5,2.5
+way at=4.4,2.5,-2
+way at=-4.4,6,-1
+way at=-4.5,6,3.6

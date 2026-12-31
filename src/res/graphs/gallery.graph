@@ -1,0 +1,13 @@
+# a room to look at the concrete walls in: make run, started with --level gallery
+level gallery
+room at=0,0,0 size=16,5,14
+build from=concrete_wall at=-4,0,2
+build door from=concrete_door at=0,0,2
+build window from=concrete_window at=4,0,2
+build left from=concrete_arch at=-6,0,-2 turn=90
+build right from=concrete_wall at=6,0,-2 turn=-90
+spawn at=-0.8,0,-5
+spawn at=0.8,0,-5
+way at=0,0,-3
+way at=0,0,0
+way at=0,0,4
