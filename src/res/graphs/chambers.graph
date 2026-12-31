@@ -1,0 +1,17 @@
+# the level: three chambers and an end, each a file of its own, and the passages between them. North is +z, metres
+level chambers
+graph file=gap
+room passage at=-1.5,0,11.5 size=2.5,3,3
+way at=-1.5,0,11.5
+graph file=weight at=0,0,20
+room passage at=-2.5,0,28.5 size=2.5,3,3
+way at=-2.5,0,28.5
+graph file=lift at=0,0,37
+room end at=0,3.5,47 size=6,4,6 portals=all
+way at=0,3.5,46
+# through both walls of each
+doorway at=-1.5,0,9.5 size=1.8,2.4,1.4
+doorway at=-1.5,0,13.5 size=1.8,2.4,1.4
+doorway at=-2.5,0,26.5 size=1.8,2.4,1.4
+doorway at=-2.5,0,30.5 size=1.8,2.4,1.4
+doorway at=0,3.5,43.5 size=1.8,2.4,1.4

@@ -1,0 +1,34 @@
+#include "start.c"
+#include "pal.c"
+
+static void zox_systems_zoles(ecs* world) {
+    // main thread: it spawns
+    zox_system_1(
+        zoles_start_system,
+        zoxp_spawn,
+        [in] players.PlayerState,
+        [none] players.Player
+    );
+    zox_system(
+        pal_think_system,
+        zoxp_update,
+        [in] transforms3.Position3D,
+        [in] transforms3.Bounds3D,
+        [out] zoxgame.PalThought,
+        [out] zoxgame.PalWay,
+        [out] zoxgame.PalNear,
+        [none] zoxgame.Pal
+    );
+    zox_system(
+        pal_walk_system,
+        zoxp_update,
+        [in] transforms3.Position3D,
+        [in] physics3.Velocity3D,
+        [in] zoxgame.PalWay,
+        [in] zoxgame.PalNear,
+        [out] characters3.MoveDirection,
+        [out] characters3.FaceDirection,
+        [out] zoxgame.PalStalled,
+        [none] zoxgame.Pal
+    );
+}

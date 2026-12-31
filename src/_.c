@@ -1,71 +1,51 @@
-// zoles: a level of plain boxes to walk and jump round in. WASD walks, the mouse looks, space jumps
+// zoles: two small robots through three chambers of portals, plates and crates. One is played and the other a pal, or two play side by side
+//  - the chambers are node graphs (res/graphs, doc/modules/levels.md in the engine), what's in them is the engine's levels, portals and hands
 //  make run
-#define body_radius 0.25f   // metres
-#define body_height 1.6f
-
-typedef struct {
-    float3 middle, size;    // metres
-    float tilt;             // degrees up along x: a ramp
-    byte shade;
-} level_box;
-
-static const level_box level[] = {
-    { { 0, -0.5f, 0 }, { 24, 1, 24 }, 0, 150 },         // the floor, its top at 0
-    { { 0, 1.5f, -12 }, { 24, 3, 0.5f }, 0, 110 }, { { 0, 1.5f, 12 }, { 24, 3, 0.5f }, 0, 110 },      // walls
-    { { -12, 1.5f, 0 }, { 0.5f, 3, 24 }, 0, 95 }, { { 12, 1.5f, 0 }, { 0.5f, 3, 24 }, 0, 95 },
-    { { 8, 0.75f, 8 }, { 6, 1.5f, 6 }, 0, 130 },        // a platform, and the ramp up to it
-    { { 3.1f, 0.65f, 8 }, { 4.5f, 0.2f, 3 }, 20, 170 },
-    { { -4, 0.4f, 5 }, { 0.8f, 0.8f, 0.8f }, 0, 200 }, { { -3.8f, 1.2f, 5.1f }, { 0.8f, 0.8f, 0.8f }, 0, 210 },   // crates
-    { { 1.5f, 0.2f, 3 }, { 2, 0.4f, 2 }, 0, 180 },      // a step
-};
-
-// a realm is being made: its sun and sky, and its level
-void zoles_realm_event(iter* it) {
-    zox_sys_world();
-    const SkyPalette day = { { 150, 170, 190 }, { 200, 205, 210 } };
-    for (int i = 0; i < it->count; i++) {
-        zox_sys_e();
-        spawn_day_sky(world, e, (color_rgb) { 230, 230, 230 }, day);
-        for (uint j = 0; j < sizeof(level) / sizeof(*level); j++) {
-            const level_box* box = &level[j];
-            spawn_solid_box(world, e, box->middle, box->size,
-                quaternion_from_axis_angle((float3) { 0, 0, 1 }, box->tilt * degreesToRadians), (color) { box->shade, box->shade, box->shade, 0 });
-        }
-    }
-}
-
-// the player's state changed: its body is made as it loads, then it plays
-void zoles_player_event(iter* it) {
-    zox_sys_world();
-    zox_sys_begin();
-    zox_sys_in(PlayerState);
-    for (int i = 0; i < it->count; i++) {
-        zox_sys_e();
-        zox_sys_i(PlayerState, state);
-        if (state->value == zox_player_state_loading) {
-            spawn_capsule_walker(world, e, zox_get_link(world, zox_get_parent(world, e), RealmLink), 0, (float3) { 0, body_height, -5 },
-                body_radius, body_height, (color_rgb) { 235, 130, 70 }, 1);     // no head drawn: the camera is its eyes
-            zox_setv(e, PlayerStateTarget, zox_player_state_play_trigger);
-        }
-    }
-}
-
+#include "set/_.c"
+#include "com/_.c"
+#include "ins/_.c"
+#include "eve/_.c"
+#include "sys/_.c"
+#include "dbg/_.c"
 #ifdef zox_tests
 #include "tst/_.c"
 #endif
 
+static void process_launch_zoles(iter* it) {
+    zox_sys_world();
+    for (int i = 0; i < it->count; i++) {
+        char* argv[3];
+        if (launch_argument(world, it->entities[i], zox_lookup(world, "zoxgame"), argv)) {
+            if (!strcmp(argv[1], "--alone")) {
+                zoles_alone = 1;
+            } else {
+                zoles_says_to(world, argv[2]);
+            }
+        }
+    }
+}
+
 void import_zoxgame(ecs* world) {
     zox_module(zoxgame);
     game_name = "zoles";
+    zox_launch_help("Game", "        --alone             one robot, no pal\n"
+        "        --says <file>       what's going on written there, for play from a script\n");
+    static const char* launch_args[] = { "--alone", "--says" };
+    spawn_launch_args(world, zox_lookup(world, "zoxgame"), launch_args, 2);
+    zox_on_add(process_launch_zoles, [none] args.ArgInvoke);
 #ifdef zox_tests
     zox_tsts_zoles();
 #endif
     zox_game_camera_mode = zox_camera_state_first_person;
     add_touch_button(world, (TouchButton) { .click = { &button_event_jump }, .corner = float2_bottom_right, .graph = texture_graph_arrow });
-    zox_on_add(game_ui_players_ready_event, [none] players.PlayersReady);
-    zox_on_add(zoles_realm_event, [none] realms.Realm, [none] core.Generating);
-    zox_on_add(game_play_at_boot_event, [in] games.GameState, [none] games.Game, [none] core.Dirty);  // straight into a new realm
-    zox_on_add(zoles_player_event, [in] players.PlayerState, [none] players.Player, [none] core.Dirty);
+    portal_snap = 0;        // they open where they're shot
+    render_sun_light = float3_single(0.55f);
+    render_ambient_light = float3_single(0.55f);
+    zox_components_zoles(world);
+    spawn_actions_zoles(world);
+    zox_systems_zoles(world);
+    zox_events_zoles(world);
+    zox_debug_zoles(world);
 }
 
-// It shows a gray room with a ramp up to a platform, a step and two crates
+// It shows a room with a pit across it, a light panel on each side and a robot beside you
