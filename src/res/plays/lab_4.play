@@ -1,0 +1,22 @@
+# b is carried over, and sends the crate back for a's plate
+b go -1.2 0 -4.6
+a go -3.2 0 -6.4
+both sync
+b go -2.6 0 -4.4
+b walk -2.6 5.6
+b grab
+b go 2.6 0 5.8
+b face 2.6 0
+b walk 2.6 4.9
+b drop
+b go 0.5 0 6.6
+a wait 8
+both sync
+a go 2.2 0 -5.4
+a grab
+a put -3.2 0 -6.4
+a go -1.2 0 -4.6
+a go -2.6 0 -4.4
+a walk -2.6 5.6
+a go -0.5 0 6.6
+both stay

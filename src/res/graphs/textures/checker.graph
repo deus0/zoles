@@ -1,0 +1,13 @@
+# a cake shop's floor: tiles in two lightnesses, two each way, polished and walked on. Light, its colour its material's
+texture checker size=256 tile=1
+fill color=250,250,248
+box a color=202,196,196 position=0,0 size=128,128
+box b color=202,196,196 position=128,128 size=128,128
+box across color=178,172,170 position=0,0 size=256,2
+box across_b color=178,172,170 position=0,128 size=256,2
+box up color=178,172,170 position=0,0 size=2,256
+box up_b color=178,172,170 position=128,0 size=2,256
+clouds color=255,255,255 count=3 amount=0.4 cover=0.5
+clouds color=184,178,176 count=4 amount=0.25 cover=0.45
+scratches color=255,255,255 count=24 length=30 width=0.7 amount=0.4
+scratches color=172,166,164 count=12 length=30 width=0.7 amount=0.3

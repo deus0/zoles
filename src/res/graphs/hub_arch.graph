@@ -1,0 +1,17 @@
+# the way into a chamber from the hub: an arch with its sign over it, a lamp for each puzzle that's in it, out to the north
+build hub_arch
+value tint=230,150,60 wide=1.8 high=2.4
+texture concrete from=concrete
+material frame_look texture=concrete color=$tint
+material sign_look color=$tint glow=0.25
+box post at=$wide/2+0.15,0,0 size=0.3,$high+0.3,0.5 bevel=0.03
+mirror of=post axis=x
+box head at=0,$high,0 size=$wide,0.3,0.5 bevel=0.03
+combine frame of=post,head
+uv mapping of=frame as=box size=1
+apply material of=frame material=frame_look
+box sign at=0,$high+0.45,0.05 size=$wide,0.5,0.08
+apply material of=sign material=sign_look
+combine all of=frame,sign
+generate mesh whole of=all
+spawn mesh of=whole solid=no

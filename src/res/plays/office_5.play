@@ -1,0 +1,28 @@
+# b rides up while a stands, and drops the parcel down to a, to press the plate in its place
+b go -2.8 0 -0.85
+both sync
+a go 2.8 0 -4.6
+b until on -2.8 2 -0.85
+b walk -2.8 1.2
+b go 2.6 2.7 0.9
+b grab parcel
+b walk 2.6 0.35
+b face 2.6 -5
+b drop
+both sync
+a go 2.6 0 -2
+a grab parcel
+a put 2.8 0 -4.6
+both sync
+b go -3 2.7 3
+b walk -3 5
+b go -0.5 0 5.4
+a go -2.8 0 -2.4
+a until off -2.8 0 -0.85
+a walk -2.8 -0.85
+a until on -2.8 2 -0.85
+a walk -2.8 1.2
+a go -3 2.7 3
+a walk -3 5
+a go 0.5 0 5.4
+both stay

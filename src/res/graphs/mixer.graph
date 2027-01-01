@@ -1,0 +1,29 @@
+# a mixing bowl sunk in its stand, a whisk beside it. What goes in is put on its top, and what it makes is there after
+build mixer
+value size=0.9
+texture steel_skin from=steel
+texture enamel_skin from=enamel
+material body_look texture=enamel_skin color=240,186,196 rough=0.25
+material steel_look texture=steel_skin color=226,230,234 metal=0.9 rough=0.3
+material dark_look color=40,42,48
+material mark_look color=255,255,255
+box body at=0,0.08,0 size=$size-0.04,0.72,$size-0.04 bevel=0.03
+apply material of=body material=body_look
+box foot at=0,0,0 size=$size-0.12,0.08,$size-0.12
+apply material of=foot material=dark_look
+box lid at=0,0.8,0 size=$size,0.06,$size bevel=0.015
+ring bowl points=$size*0.3,0.86,$size*0.42,0.86,$size*0.43,0.9,$size*0.3,0.9 sides=24
+combine steels of=lid,bowl
+apply material of=steels material=steel_look
+box post at=0-$size*0.42,0.86,0-$size*0.42 size=0.1,0.75,0.1 bevel=0.02
+box arm at=0-$size*0.24,1.5,0-$size*0.24 size=0.12,0.1,0.62 bevel=0.02
+transform of=arm turn=0,0,0
+combine bodies of=body,post,arm
+apply material of=bodies material=body_look
+combine all of=bodies,foot,steels
+uv mapping of=all as=box size=0.6
+recalculate normals of=all angle=35
+# as high as hands carry things: 0.7
+transform of=all scale=1,0.778,1
+generate mesh whole of=all
+spawn mesh of=whole solid=no

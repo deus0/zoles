@@ -1,0 +1,14 @@
+# a holds the gas on, b bakes and has it out in time
+a go 4.6 0 -5.8
+b go -3.2 0 -4
+b grab batter
+b go -2.9 0 1.4
+b put -3.75 0.7 1.9
+b until on 4.6 0 -5.8
+b wait 3.5
+b grab sponge
+b put 2.4 0 1.8
+both sync
+a go 0.4 0 5.3
+b go -0.4 0 5.3
+both stay

@@ -1,0 +1,4 @@
+# a wall in the cake factory ([chamber_wall])
+build cake_wall
+value long=7 high=3 thick=0.2 d=99 dw=1.4 dh=2.2 h=99 hw=1.6 hh=1 hy=1 bars=0
+graph file=chamber_wall long=$long high=$high thick=$thick d=$d dw=$dw dh=$dh h=$h hw=$hw hh=$hh hy=$hy bars=$bars walls=glazed wall=250,246,238 low=196,90,110 tile=0.6 bright=1.6

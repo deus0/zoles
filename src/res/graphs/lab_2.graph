@@ -1,0 +1,32 @@
+# 2, islands: a button on each, over a pit. Both pushed at once raise the bridge, so each has to get to one by portals of their own
+level lab_2
+value s=99
+place at=0,0,0
+build room from="lab_room wide=12 deep=16 high=4.6 n=0 s=$s pz=1 pd=8" at=0,0,0
+build isle_w from="lab_block wide=2.6 deep=3.6 high=7" at=-4.7,-7,1
+build isle_e from="lab_block wide=2.6 deep=3.6 high=7" at=4.7,-7,1
+build there_w from=lab_panel at=-6,0,0.2 turn=90 portals=yes
+build there_e from=lab_panel at=6,0,0.2 turn=-90 portals=yes
+build here_w from=lab_panel at=-3.5,0,-8 portals=yes
+build here_e from=lab_panel at=3.5,0,-8 portals=yes
+button at=-6,1.1,2.1 signal=1 seconds=1.5 turn=90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=6,1.1,2.1 signal=1 seconds=1.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=-5.97,1.56,2.1,-5.97,3.6,2.1,-5.97,3.6,7.97,-1.2,3.6,7.97 signal=1
+wire path=5.97,1.56,2.1,5.97,3.6,2.1,5.97,3.6,7.97,1.2,3.6,7.97 signal=1
+door at=0,-3.2,1 size=1.8,0.2,7.98 rise=3 seconds=2 signal=1 power=stays
+switch goal at=0,0,6.3 size=1.8,0.06,1.8 by=all stays=yes signal=2 look=plate_pad frame=plate_frame
+door at=0,0,8.15 size=1.8,2.4,0.14 signal=2 slide=0.9 power=stays look=gate_leaf
+spawn at=-0.7,0,-6.6
+spawn at=0.7,0,-6.6
+way at=-2,0,-5
+way at=2,0,-5
+way at=-3.5,0,-6.6
+way at=3.5,0,-6.6
+way at=-4.7,0,0.4
+way at=4.7,0,0.4
+build light from=ceiling_light at=-3,4.6,-5
+build light from=ceiling_light at=3,4.6,-5
+build light from=ceiling_light at=0,4.6,1
+build light from=ceiling_light at=0,4.6,6.4
+way at=0,0,-7.2
+way at=0,0,7.5

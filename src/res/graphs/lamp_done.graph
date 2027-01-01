@@ -1,0 +1,8 @@
+# lit once a chamber's done: a tick over its arch
+build lamp_done
+material light_look color=signal:80,230,130 glow=0.8
+polygon tick points=-0.3,0.25,-0.1,0.02,0.32,0.46,0.24,0.54,-0.1,0.18,-0.22,0.33 height=0.06
+transform of=tick turn=-90,0,0
+apply material of=tick material=light_look
+generate mesh whole of=tick
+spawn mesh of=whole solid=no

@@ -1,0 +1,10 @@
+# where the pal's been sent: a pin over the place, its tip on it
+build ping_mark
+material light_look color=counter:255,210,80 glow=0.8
+revolve pin points=0,0.06,0.09,0.24,0.09,0.27,0,0.31 sides=6
+recalculate normals of=pin angle=20
+ring rim points=0.16,0.02,0.2,0.02,0.2,0.05,0.16,0.05 sides=24
+combine all of=pin,rim
+apply material of=all material=light_look
+generate mesh whole of=all
+spawn mesh of=whole solid=no

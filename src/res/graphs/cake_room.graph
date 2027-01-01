@@ -1,0 +1,4 @@
+# a room of the cake factory: glazed tiles, a worktop's stone underfoot ([chamber_room])
+build cake_room
+value wide=7 deep=9 high=3 n=99 s=99 e=99 w=99 dw=1.8 dh=2.4 pz=0 pd=0
+graph file=chamber_room wide=$wide deep=$deep high=$high n=$n s=$s e=$e w=$w dw=$dw dh=$dh pz=$pz pd=$pd walls=glazed wall=250,246,238 low=196,90,110 tile=0.6 floors=worktop floor=214,196,178 tops=plaster top=250,240,232 bright=1.6

@@ -1,0 +1,5 @@
+# from the hub into a chamber
+both go 0 0 0.6
+a go -0.4 0 4.6
+b go 0.4 0 4.6
+both wait 4

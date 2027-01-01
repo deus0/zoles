@@ -1,0 +1,41 @@
+# 7, the tower: up by a field the other holds on, and up there the button that lets them follow. Two more for the last door
+level lab_7
+value s=99
+place at=0,0,0
+build room from="lab_room wide=12 deep=17 high=8.4 n=0 s=$s" at=0,0,0
+build balcony from="lab_block wide=12 deep=3 high=3.6" at=0,0,3.1
+build top from="lab_wall long=12 high=4.8 thick=0.3 d=0 dw=1.8" at=0,3.6,4.45
+field at=-4.5,0,0.5 size=1.8,5.2,2.4 push=0,1.8,0.5 signal=1
+build ring from="field_ring size=1.8" at=-4.5,0,0.4
+switch hold at=4.4,0,-6.4 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+wire path=3.68,0.02,-6.4,-5.7,0.02,-6.4,-5.7,0.02,0.4,-5.3,0.02,0.4 signal=1
+build low from=lab_panel at=2.4,0,1.6 turn=180 portals=yes
+turret at=5.5,0,0.1 turn=-90 reach=6.5 wide=32 signal=2 look=turret
+build high from=lab_panel at=-3.4,3.6,4.3 turn=180 portals=yes
+door at=-3.4,3.6,4.1 size=1.7,2.5,0.1 rise=2.2 seconds=0.6 signal=2 power=stays look=shutter
+switch calm at=3.2,3.6,3 size=1.2,0.06,1.2 stays=yes signal=2 look=plate_pad frame=plate_frame
+wire path=3.2,3.62,2.3,3.2,3.62,1.57,3.2,2.9,1.57,5.5,2.9,1.57,5.5,1.1,1.57 signal=2
+button at=-6,4.7,2.8 signal=3 seconds=1.5 turn=90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=6,4.7,2.8 signal=3 seconds=1.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=-5.97,5.16,2.8,-5.97,6.8,2.8,-5.97,6.8,4.27,-1.1,6.8,4.27 signal=3
+wire path=5.97,5.16,2.8,5.97,6.8,2.8,5.97,6.8,4.27,1.1,6.8,4.27 signal=3
+door at=0,3.6,4.45 size=1.8,2.2,0.14 signal=3 slide=0.9 power=stays look=gate_leaf
+switch goal at=0,0,7 size=1.8,0.06,1.8 by=all stays=yes signal=4 look=plate_pad frame=plate_frame tells="done 2;go hub"
+door at=0,0,8.65 size=1.8,2.4,0.14 signal=4 slide=0.9 power=stays look=gate_leaf
+build window from=observation_window at=-5.96,5.4,-4 turn=90
+spawn at=-0.7,0,-7.6
+spawn at=0.7,0,-7.6
+way at=0,0,-6
+way at=-4.5,0,-1.8
+way at=2.4,0,-3
+way at=2.4,0,0.3
+way at=-4.5,3.6,2.4
+way at=-3.4,3.6,2.8
+way at=0,3.6,2.8
+way at=3.2,3.6,2.3
+build light from=ceiling_light at=0,8.4,-5
+build light from=ceiling_light at=0,8.4,0
+build light from=ceiling_light at=-3,8.4,3
+build light from=ceiling_light at=3,8.4,3
+build light from=ceiling_light at=0,8.4,6.6
+way at=0,0,-7.7

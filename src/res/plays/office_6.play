@@ -1,0 +1,36 @@
+# a lets b into the east room, b lets a into the west one. The parcels change hands over the counter
+b go 2.75 0 -4.6
+a go 4.8 0 -5.4
+both sync
+a push 5.5 1.1 -5.4
+b until on 2.75 1 -3.6
+b go 2.75 0 -2.2
+b go 4.8 0 2.4
+a go -2.75 0 -4.6
+both sync
+b push 5.5 1.1 2.4
+a until on -2.75 1 -3.6
+a go -2.75 0 -2.2
+both sync
+a grab blue
+b grab red
+a go -0.9 0 -0.8
+b go 0.9 0 0.8
+a put 0 0.64 -0.8
+b put 0 0.64 0.8
+both sync
+a go -0.9 0 0.8
+b go 0.9 0 -0.8
+a grab red
+b grab blue
+both sync
+a put -4.3 0 2
+b put 4.3 0 2
+both sync
+a until on -2.75 1 3.6
+b until on 2.75 1 3.6
+a go -2.75 0 5.2
+b go 2.75 0 5.2
+a go -0.5 0 5.4
+b go 0.5 0 5.4
+both stay

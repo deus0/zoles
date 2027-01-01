@@ -1,0 +1,66 @@
+# any room of a chamber, solid: its floor, walls and ceiling around what's inside them, wide, deep and high, metres. Its middle is on its floor
+#  - n, s, e, w: how far along that wall its doorway's middle is, 99 none. dw, dh: how wide and high they are
+#  - pz, pd: a pit right across it, where its middle is and how long it is (0 none). What falls in comes back where it was
+build chamber_room
+value wide=7 deep=9 high=3 n=99 s=99 e=99 w=99 dw=1.8 dh=2.4 pz=0 pd=0 thick=0.15
+value walls=plaster floors=carpet tops=ceiling wall=236,226,200 floor=176,164,138 top=240,238,228 low=120,90,60 tile=2 bright=1.15 floor_tile=1 top_tile=1.2
+texture wall_skin from=$walls
+texture floor_skin from=$floors
+texture top_skin from=$tops
+material wall_look texture=wall_skin color=$wall brightness=$bright
+material floor_look texture=floor_skin color=$floor brightness=$bright
+material top_look texture=top_skin color=$top brightness=$bright
+material low_look color=$low
+material deep_look texture=wall_skin color=70,72,80
+
+box north at=0,0,$deep/2+$thick/2 size=$wide+$thick*2,$high,$thick
+box south at=0,0,0-$deep/2-$thick/2 size=$wide+$thick*2,$high,$thick
+box east at=$wide/2+$thick/2,0,0 size=$thick,$high,$deep
+box west at=0-$wide/2-$thick/2,0,0 size=$thick,$high,$deep
+cut of=north at=$n,0,$deep/2+$thick/2 size=$dw,$dh,1 if=less($n,50)
+cut of=south at=$s,0,0-$deep/2-$thick/2 size=$dw,$dh,1 if=less($s,50)
+cut of=east at=$wide/2+$thick/2,0,$e size=1,$dh,$dw if=less($e,50)
+cut of=west at=0-$wide/2-$thick/2,0,$w size=1,$dh,$dw if=less($w,50)
+combine sides of=north,south,east,west
+uv mapping of=sides as=box size=$tile
+apply material of=sides material=wall_look
+
+value from=0-$deep/2-$thick to=$deep/2+$thick a=$pz-$pd/2 b=$pz+$pd/2
+box ground at=0,-0.2,0 size=$wide+$thick*2,0.2,$deep+$thick*2 if=less($pd,0.01)
+box ground_a at=0,-0.2,($from+$a)/2 size=$wide+$thick*2,0.2,$a-$from if=less(0.01,$pd)
+box ground_b at=0,-0.2,($b+$to)/2 size=$wide+$thick*2,0.2,$to-$b if=less(0.01,$pd)
+combine ground of=ground_a,ground_b if=less(0.01,$pd)
+uv mapping of=ground as=box size=$floor_tile
+apply material of=ground material=floor_look
+box pit_a at=0,-7.2,$a-0.1 size=$wide+0.4,7,0.2 if=less(0.01,$pd)
+box pit_b at=0,-7.2,$b+0.1 size=$wide+0.4,7,0.2 if=less(0.01,$pd)
+box pit_c at=0-$wide/2-0.1,-7.2,$pz size=0.2,7.2,$pd if=less(0.01,$pd)
+box pit_d at=$wide/2+0.1,-7.2,$pz size=0.2,7.2,$pd if=less(0.01,$pd)
+combine pit of=pit_a,pit_b,pit_c,pit_d if=less(0.01,$pd)
+uv mapping of=pit as=box size=2 if=less(0.01,$pd)
+apply material of=pit material=deep_look if=less(0.01,$pd)
+
+box above at=0,$high,0 size=$wide+$thick*2,0.15,$deep+$thick*2
+uv mapping of=above as=box size=$top_tile
+apply material of=above material=top_look
+combine all of=sides,ground,above if=less($pd,0.01)
+combine all of=sides,ground,above,pit if=less(0.01,$pd)
+bake light of=all size=0.6 reach=1.2 ground=no
+generate mesh whole of=all
+spawn mesh of=whole
+
+# a skirting round it, not solid, and not over its doorways or its pit
+box strip_n at=0,0,$deep/2-0.01 size=$wide,0.11,0.03
+box strip_s at=0,0,0.01-$deep/2 size=$wide,0.11,0.03
+box strip_e at=$wide/2-0.01,0,0 size=0.03,0.11,$deep
+box strip_w at=0.01-$wide/2,0,0 size=0.03,0.11,$deep
+cut of=strip_n at=$n,-0.1,$deep/2 size=$dw,1,1 if=less($n,50)
+cut of=strip_s at=$s,-0.1,0-$deep/2 size=$dw,1,1 if=less($s,50)
+cut of=strip_e at=$wide/2,-0.1,$e size=1,1,$dw if=less($e,50)
+cut of=strip_w at=0-$wide/2,-0.1,$w size=1,1,$dw if=less($w,50)
+cut of=strip_e at=$wide/2,-0.1,$pz size=1,1,$pd if=less(0.01,$pd)
+cut of=strip_w at=0-$wide/2,-0.1,$pz size=1,1,$pd if=less(0.01,$pd)
+combine strips of=strip_n,strip_s,strip_e,strip_w
+apply material of=strips material=low_look
+generate mesh skirting of=strips
+spawn mesh of=skirting solid=no

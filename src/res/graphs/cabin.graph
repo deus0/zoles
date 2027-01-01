@@ -1,0 +1,23 @@
+# a lift's cabin: where the robots are while a level's built
+build cabin
+texture metal from=brushed
+texture ground from=rubber
+material wall_look texture=metal color=metal:150,156,168 metal=0.8 rough=0.45
+material floor_look texture=ground color=dark:52,56,64
+material light_look color=lamp:255,240,214 glow=0.5
+box floor at=0,-0.2,0 size=3,0.2,3
+apply material of=floor material=floor_look
+box wall at=0,0,1.4 size=3,2.8,0.2
+repeat of=wall count=4 turn=0,90,0
+box above at=0,2.8,0 size=3,0.2,3
+combine walls of=wall,above
+apply material of=walls material=wall_look
+box lamp at=0,2.76,0 size=1.4,0.05,1.4
+box rail at=0,1,1.27 size=2.4,0.05,0.05
+repeat of=rail count=4 turn=0,90,0
+apply material of=rail material=floor_look
+apply material of=lamp material=light_look
+combine all of=floor,walls,lamp,rail
+uv mapping of=all as=box size=1
+generate mesh whole of=all
+spawn mesh of=whole

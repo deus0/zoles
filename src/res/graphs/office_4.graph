@@ -1,0 +1,44 @@
+# 4, the control booth: one walks a corridor of doors, the other sees it all through a window and has their buttons. The wires say which is whose, and they cross
+level office_4
+value s=99
+place at=0,0,0
+build room from="office_room wide=10 deep=15 high=3 n=0 s=$s" at=0,0,0
+build front_w from="office_wall long=3.2 d=0" at=-3.4,0,-4
+build front_e from="office_wall long=6.8 d=-1.5" at=1.6,0,-4
+build split from="office_wall long=8.4 h=0 hw=7.4 hh=1.1 hy=1" at=-1.8,0,0.1 turn=90
+build door_1 from="office_wall long=3.2 d=0" at=-3.4,0,-1
+build door_2 from="office_wall long=3.2 d=0" at=-3.4,0,2
+build end_w from="office_wall long=3.2 d=0" at=-3.4,0,4.4
+build end_e from="office_wall long=6.8 d=1" at=1.6,0,4.4
+door at=-3.4,0,-4 size=1.4,2.2,0.12 signal=2 slide=0.7 seconds=0.5 look=office_leaf
+door at=-3.4,0,-1 size=1.4,2.2,0.12 signal=3 slide=0.7 seconds=0.5 look=office_leaf
+door at=-3.4,0,2 size=1.4,2.2,0.12 signal=1 slide=0.7 seconds=0.5 look=office_leaf
+button at=5,1.1,-2.6 signal=1 seconds=3.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=5,1.1,0 signal=2 seconds=3.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=5,1.1,2.6 signal=3 seconds=3.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=4.97,1.56,-2.6,4.97,2.9,-2.6,-3.4,2.9,-2.6,-3.4,2.9,1.88,-3.4,2.3,1.88 signal=1
+wire path=4.97,1.56,0,4.97,2.9,0,-2.4,2.9,0,-2.4,2.9,-3.88,-2.4,2.3,-3.88 signal=2
+wire path=4.97,1.56,2.6,4.97,2.9,2.6,-4.4,2.9,2.6,-4.4,2.9,-1.12,-4.4,2.3,-1.12 signal=3
+switch out at=-3.4,0,3.2 size=1.2,0.06,1.2 stays=yes signal=4 look=plate_pad frame=plate_frame
+door at=2.6,0,4.4 size=1.4,2.2,0.12 signal=4 slide=0.7 look=office_leaf
+switch goal at=0,0,6 size=1.8,0.06,1.8 by=all stays=yes signal=5 look=plate_pad frame=plate_frame
+door at=0,0,7.65 size=1.8,2.4,0.12 signal=5 slide=0.9 power=stays look=office_leaf
+spawn at=-0.7,0,-6.6
+spawn at=0.7,0,-6.6
+way at=0,0,-5.6
+way at=-3.4,0,-5.2
+way at=0.1,0,-5
+way at=0.1,0,-2.8
+way at=2.6,0,0
+way at=2.6,0,3.2
+way at=2.6,0,5.6
+way at=-3.4,0,-2.5
+way at=-3.4,0,0.5
+way at=-3.4,0,5.5
+build desk from="workstation screens=2" at=1.2,0,1.2 turn=-90
+build light from=ceiling_light at=0,3,-5.7
+build light from=ceiling_light at=2.4,3,0
+build light from=ceiling_light at=-3.4,3,0.5
+build light from=ceiling_light at=0,3,6
+way at=0,0,-6.7
+way at=0,0,7

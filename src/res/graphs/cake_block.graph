@@ -1,0 +1,19 @@
+# a ledge, a shelf or a step of the cake factory, solid: what's stood on is its top
+build cake_block
+value wide=2 deep=2 high=1
+texture side_skin from=steel
+texture top_skin from=worktop
+material side_look texture=side_skin color=226,230,234 brightness=1.1
+material top_look texture=top_skin color=214,196,178 brightness=1.15
+material edge_look color=196,90,110
+box body at=0,0,0 size=$wide,$high-0.06,$deep
+uv mapping of=body as=box size=2
+apply material of=body material=side_look
+box lid at=0,$high-0.06,0 size=$wide,0.06,$deep
+uv mapping of=lid as=box size=1
+apply material of=lid material=edge_look
+apply material of=lid material=top_look faces=top
+combine all of=body,lid
+bake light of=all size=0.6 reach=1
+generate mesh whole of=all
+spawn mesh of=whole

@@ -1,0 +1,17 @@
+# a button on a wall, out to the north: what's pushed in
+build wall_button
+value size=0.3 light=glow:255,150,40
+texture rim_skin from=brushed
+material light_look color=$light glow=0.3
+material rim_look texture=rim_skin color=230,232,234 metal=1 rough=0.25
+cylinder cap at=0,0,0 size=$size*0.62,0.07,$size*0.62 sides=24
+cylinder rim at=0,0,0 size=$size*0.7,0.04,$size*0.7 sides=24
+recalculate normals of=cap angle=40
+recalculate normals of=rim angle=40
+apply material of=cap material=light_look
+apply material of=rim material=rim_look
+combine all of=cap,rim
+transform of=all turn=90,0,0
+transform of=all at=0,$size/2,0
+generate mesh whole of=all
+spawn mesh of=whole solid=no

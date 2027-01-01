@@ -1,0 +1,33 @@
+# a cake of two sponges on a plate, iced: in any colour, with a candle on it or none
+build iced_cake
+value size=0.44 high=0.36 deep=0.44 icing=90,190,96 inside=214,148,74 candle=0
+texture crumb from=sponge
+texture icing_skin from=icing
+texture plate_skin from=enamel
+material plate_look texture=plate_skin color=244,244,240 rough=0.2
+material icing_look texture=icing_skin color=$icing brightness=1.1 rough=0.35
+material sponge_look texture=crumb color=$inside brightness=1.1
+material cream_look texture=icing_skin color=255,246,232 rough=0.5
+material flame_look color=255,190,70 glow=0.6
+value cake=$high*pick($candle,0.72,0.94)
+cylinder plate at=0,0,0 size=$size,0.025,$size sides=24
+apply material of=plate material=plate_look
+cylinder body at=0,0.025,0 size=$size*0.78,$cake-0.03,$size*0.78 sides=24
+apply material of=body material=sponge_look
+cylinder cream at=0,$cake*0.45,0 size=$size*0.8,0.03,$size*0.8 sides=24
+apply material of=cream material=cream_look
+revolve over points=$size*0.41,$cake*0.66,$size*0.42,$cake*0.95,$size*0.38,$cake,0,$cake sides=24
+apply material of=over material=icing_look
+ball dollop at=$size*0.3,$cake-0.015,0 size=0.055,0.05,0.055 sides=10
+repeat of=dollop count=8 turn=0,45,0
+apply material of=dollop material=cream_look
+cylinder wax at=0,$cake,0 size=0.03,$high*0.2,0.03 sides=10
+apply material of=wax material=icing_look
+ball flame at=0,$cake+$high*0.2,0 size=0.03,0.05,0.03 sides=10
+apply material of=flame material=flame_look
+combine all of=plate,body,cream,over,dollop
+combine all of=all,wax,flame if=$candle
+uv mapping of=all as=box size=0.3
+recalculate normals of=all angle=40
+generate mesh whole of=all
+spawn mesh of=whole solid=no

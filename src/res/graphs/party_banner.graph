@@ -1,0 +1,18 @@
+# flags on a line across a wall, out to the north
+build party_banner
+material red color=236,70,80
+material yellow color=250,206,70
+material line_look color=230,230,226
+polygon flag points=-0.28,0.5,0,0,0.28,0.5 height=0.02
+transform of=flag turn=-90,0,0 at=-3.3,0,0.05
+repeat of=flag count=6 at=1.32,0,0
+apply material of=flag material=red
+polygon other points=-0.28,0.5,0,0,0.28,0.5 height=0.02
+transform of=other turn=-90,0,0 at=-2.64,0,0.05
+repeat of=other count=5 at=1.32,0,0
+apply material of=other material=yellow
+box line at=0,0.5,0.05 size=8,0.03,0.03
+apply material of=line material=line_look
+combine all of=flag,other,line
+generate mesh whole of=all
+spawn mesh of=whole solid=no

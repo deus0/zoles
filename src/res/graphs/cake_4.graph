@@ -1,0 +1,56 @@
+# 4, the order of the day: a cake in a colour that's only on the wall of one room, and the colours are mixed in the other. The mixers run on a plate under the picture
+level cake_4
+value s=99
+place at=0,0,0
+build room from="cake_room wide=13 deep=14 high=3.4 n=0 s=$s" at=0,0,0
+build split from="cake_wall long=6.2 high=3.4 h=0.6 hw=3 hh=1.1 hy=1" at=3,0,-0.5 turn=90
+build front from="cake_wall long=3.4 high=3.4 d=0" at=4.8,0,-3.6
+build end from="cake_wall long=13 high=3.4 d=0" at=0,0,3
+build order from="dye_board icing=90,190,96" at=4.8,1.2,2.88 turn=180
+switch power at=4.8,0,1 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+wire path=4.8,0.02,0.28,4.8,0.02,-1.4,2.86,0.02,-1.4,2.86,2.6,-1.4,2.86,2.6,2.88,-5.6,2.6,2.88 signal=1
+build shelf from="cake_block wide=4.4 deep=0.9 high=0.7" at=-3.2,0,-6.5
+crate red at=-4.8,0.7,-6.3 size=0.26,0.34,0.26 mass=1.5 look="dye tint=226,50,46" kind=red
+crate yellow at=-3.2,0.7,-6.3 size=0.26,0.34,0.26 mass=1.5 look="dye tint=250,206,50" kind=yellow
+crate blue at=-1.6,0.7,-6.3 size=0.26,0.34,0.26 mass=1.5 look="dye tint=50,90,220" kind=blue
+crate green at=0,0,0 size=0.26,0.34,0.26 mass=1.5 look="dye tint=70,180,84" kind=green made=yes
+crate orange at=0,0,0 size=0.26,0.34,0.26 mass=1.5 look="dye tint=246,140,40" kind=orange made=yes
+crate violet at=0,0,0 size=0.26,0.34,0.26 mass=1.5 look="dye tint=140,70,200" kind=violet made=yes
+maker mix_orange at=-5.8,0,-3.4 size=0.8,0.7,0.8 takes=red,yellow gives=orange seconds=2 signal=1 look=mixer lit=machine_glow
+maker mix_green at=-5.8,0,-1.2 size=0.8,0.7,0.8 takes=yellow,blue gives=green seconds=2 signal=1 look=mixer lit=machine_glow
+maker mix_violet at=-5.8,0,1 size=0.8,0.7,0.8 takes=red,blue gives=violet seconds=2 signal=1 look=mixer lit=machine_glow
+build dot_a from="dye tint=226,50,46" at=-6.4,1.5,-3.7
+build dot_b from="dye tint=250,206,50" at=-6.4,1.5,-3.1
+build dot_c from="dye tint=250,206,50" at=-6.4,1.5,-1.5
+build dot_d from="dye tint=50,90,220" at=-6.4,1.5,-0.9
+build dot_e from="dye tint=226,50,46" at=-6.4,1.5,0.7
+build dot_f from="dye tint=50,90,220" at=-6.4,1.5,1.3
+crate sponge at=-3.6,0.7,2.2 size=0.38,0.26,0.38 mass=2 look=sponge kind=sponge
+build stand from="cake_block wide=1 deep=1 high=0.7" at=-3.6,0,2.4
+crate cake at=0,0,0 size=0.42,0.34,0.42 mass=2 look=cake_green kind=cake made=yes
+maker icer at=-1.6,0,-1.6 size=0.8,0.7,0.8 takes=green,sponge gives=cake seconds=2 look=icer lit=machine_glow
+switch tray at=1.6,0,1.4 size=0.9,0.06,0.9 kind=cake signal=2 look=plate_pad frame=plate_frame
+door at=0,0,3 size=1.4,2.2,0.12 signal=2 slide=0.7 power=stays look=cake_leaf
+switch goal at=0,0,5.1 size=1.8,0.06,1.8 by=all stays=yes signal=3 look=plate_pad frame=plate_frame
+door at=0,0,7.15 size=1.8,2.4,0.12 signal=3 slide=0.9 power=stays look=cake_leaf
+spawn at=1.2,0,-5.8
+spawn at=2.6,0,-5.8
+way at=1.6,0,-4.6
+way at=4.8,0,-4.7
+way at=4.8,0,-2
+way at=-2.4,0,-4.8
+way at=-4.2,0,-4.6
+way at=-4.2,0,-1.2
+way at=-4.2,0,1
+way at=-2.6,0,1
+way at=0,0,0.4
+way at=0,0,-3
+way at=0,0,4.2
+build light from=ceiling_light at=-3.5,3.4,-4
+build light from=ceiling_light at=1,3.4,-4
+build light from=ceiling_light at=4.8,3.4,0
+build light from=ceiling_light at=-3.5,3.4,0.4
+build light from=ceiling_light at=0.6,3.4,0.4
+build light from=ceiling_light at=0,3.4,5
+way at=0,0,-6.2
+way at=0,0,6.5

@@ -1,0 +1,16 @@
+# the box round a wall_button, on its wall: it stays as the button goes in
+build wall_button_box
+value size=0.3 light=glow:255,150,40
+texture painted_skin from=painted
+material box_look texture=painted_skin color=dark:58,62,70 rough=0.45
+material mark_look color=245,196,60
+box back at=0,0-$size*0.15,-0.05 size=$size*1.3,$size*1.3,0.05 bevel=0.015
+ring guard points=$size*0.38,0,$size*0.48,0,$size*0.48,0.05,$size*0.38,0.05 sides=24
+transform of=guard turn=90,0,0
+transform of=guard at=0,$size/2,-0.01
+apply material of=back material=box_look
+apply material of=guard material=mark_look
+combine all of=back,guard
+uv mapping of=all as=box size=0.5
+generate mesh whole of=all
+spawn mesh of=whole solid=no

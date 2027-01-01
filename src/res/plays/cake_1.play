@@ -1,0 +1,26 @@
+# each holds a cupboard for the other
+a go 4.2 0 -4.4
+b until on -4 1 0
+b go -4 0 0.9
+b grab egg
+b go -4 0 -1.4
+both sync
+b go -1.3 0 -1
+b put -0.25 0.7 -1
+b go -4.2 0 -4.4
+both sync
+a until on 4 1 0
+a go 4 0 0.9
+a grab flour
+a go 4 0 -1.4
+both sync
+a go 1.3 0 -1
+a put 0.25 0.7 -1
+a wait 3
+a go 0 0 0.3
+a grab batter
+a put -1.6 0 1.7
+a go 0.4 0 4.9
+b until on 0 1 2.6
+b go -0.4 0 4.9
+both stay

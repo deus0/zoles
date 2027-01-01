@@ -1,0 +1,13 @@
+# leapfrog: a holds the first door, b the second
+a go 2.8 0 -5.2
+a until on -2.5 1 0.5
+b until on -2.5 1 0.5
+b go -2.5 0 2.2
+b go -2.8 0 4
+both sync
+a until on 2.5 1 0.5
+a go 2.5 0 2.2
+a go 0.5 0 5.4
+both sync
+b go -0.5 0 5.4
+both stay

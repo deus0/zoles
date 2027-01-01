@@ -31,7 +31,12 @@ void zoles_start_system(iter* it) {
         }
         const entity realm = zox_get_link(world, zox_get_parent(world, e), RealmLink);
         const byte which = get_player_index(e);
-        spawn_robot(world, e, realm, places[which % 2], which);
+        zoles_tells_done(world, realm);
+        const entity robot = spawn_robot(world, e, realm, places[which % 2], which);
+        if (zoles_scripted) {
+            zox_setv(robot, Behaviour, zox_behaviour_idle);     // not by its player's hands
+            robot_to_pal(world, robot, places[which % 2], which);
+        }
         if (players_playing < 2 && !zoles_alone) {
             spawn_pal(world, realm, places[1]);
         }

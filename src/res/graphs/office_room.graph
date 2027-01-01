@@ -1,0 +1,4 @@
+# a room of the office: warm plaster, carpet, ceiling tiles ([chamber_room])
+build office_room
+value wide=7 deep=9 high=3 n=99 s=99 e=99 w=99 dw=1.8 dh=2.4 pz=0 pd=0
+graph file=chamber_room wide=$wide deep=$deep high=$high n=$n s=$s e=$e w=$w dw=$dw dh=$dh pz=$pz pd=$pd

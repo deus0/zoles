@@ -1,0 +1,40 @@
+# b gets the egg down, a the flour, one turns the bowl, the other minds the oven, and the candle goes on last
+b go 2 0 0.4
+b shoot 0 6.9 3.72 -6.6
+b go 2 0 -2.6
+b shoot 1 6.9 1.02 -2.6
+b go 5.6 2.7 -6.6
+b grab egg
+b walk 3 -6.6
+b walk 2.4 -6.6
+b go -2 0 -3.4
+b put -3.15 0.7 -3.4
+b go 3.2 0 -1
+a go -5.4 0 -5.6
+a grab flour
+a go -3.4 0 -4.8
+a put -3.4 0.7 -3.65
+both sync
+a wait 3.5
+a grab batter
+both sync
+a go -4.2 0 4
+b go 5.6 0 2
+both sync
+a put -5.35 0.7 4.4
+a wait 4
+a grab sponge
+a go -1.4 0 3.6
+a put -0.25 0.7 3.6
+both sync
+b go 4.6 0 5.4
+b grab candle
+b go 1.6 0 3.6
+b put 0.25 0.7 3.6
+b wait 2.5
+b grab cake
+b put 2.4 0 6.6
+both sync
+a go -0.4 0 10.6
+b go 0.4 0 10.6
+both stay

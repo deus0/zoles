@@ -1,0 +1,22 @@
+# each to an island
+a go -2.5 0 -4.6
+b go 2.5 0 -4.6
+a shoot 0 -5.9 1.1 0.2
+b shoot 0 5.9 1.1 0.2
+a shoot 1 -3.5 1.1 -7.9
+b shoot 1 3.5 1.1 -7.9
+a go -4.7 0 0.4
+b go 4.7 0 0.4
+both sync
+a push -6 1.1 2.1
+b push 6 1.1 2.1
+both wait 2.5
+a go -3.5 0 -6.4
+b go 3.5 0 -6.4
+a go -0.4 0 -4.5
+b go 0.4 0 -4.5
+both sync
+a walk -0.4 6.3
+b wait 1
+b walk 0.4 6.3
+both stay

@@ -1,0 +1,8 @@
+# a baked sponge: crumb, holes the air left in it, browner where it caught. Light, its colour its material's
+texture sponge size=128 tile=1
+fill color=230,226,220
+clouds color=255,252,246 count=18 amount=0.6 cover=0.45 soft=0.4
+clouds color=170,150,128 count=3 amount=0.35 cover=0.5 soft=0.6
+clouds color=196,182,166 count=34 amount=0.6 cover=0.4 soft=0.3
+clouds color=132,108,84 count=26 amount=0.75 cover=0.14 soft=0.12
+clouds color=112,88,66 count=14 amount=0.7 cover=0.07 soft=0.1

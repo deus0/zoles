@@ -10,3 +10,24 @@ static entity spawn_robot_gun(ecs* world, entity hand, color_rgb band, int seed)
     zox_setv(e, LocalRotation3D, turn);
     return e;
 }
+
+static void zoles_gun_fire(ecs* world, entity e, byte slot) {
+    zox_setv(e, PortalSlot, slot);      // the engine's skill goes from one to the other
+    zox_setv(e, ActivateBegin, zox_dirty_trigger);
+}
+
+static void zoles_shoot_slot(ecs* world, entity character, byte slot) {
+    entity gun = 0;
+    byte at = 0;
+    iter guns = zox_children(world, character);
+    while (zox_children_next(guns)) {
+        for (int j = 0; j < guns.count; j++) {
+            if (zox_has(guns.entities[j], PortalGun) && at++ == slot) {
+                gun = guns.entities[j];
+            }
+        }
+    }
+    if (gun) {
+        zoles_gun_fire(world, gun, slot);
+    }
+}

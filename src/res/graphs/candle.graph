@@ -1,0 +1,21 @@
+# a birthday candle as thick as an arm, in its holder
+build candle
+value size=0.2 high=0.44 deep=0.2
+texture wax_skin from=icing
+material wax_look texture=wax_skin color=250,150,180 rough=0.4
+material band_look texture=wax_skin color=255,255,255 rough=0.4
+material flame_look color=255,190,70 glow=0.6
+cylinder wax at=0,0.03,0 size=$size*0.45,$high*0.78,$size*0.45 sides=16
+apply material of=wax material=wax_look
+cylinder foot at=0,0,0 size=$size*0.95,0.05,$size*0.95 sides=16
+cylinder band at=0,$high*0.25,0 size=$size*0.48,0.04,$size*0.48 sides=16
+repeat of=band count=3 at=0,$high*0.18,0
+combine bands of=foot,band
+apply material of=bands material=band_look
+ball flame at=0,$high*0.84,0 size=0.05,$high*0.16,0.05 sides=10
+apply material of=flame material=flame_look
+combine all of=wax,bands,flame
+uv mapping of=all as=box size=0.3
+recalculate normals of=all angle=40
+generate mesh whole of=all
+spawn mesh of=whole solid=no

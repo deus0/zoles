@@ -1,0 +1,36 @@
+# 5, the cell: its button opens the way on, and it has no way out but a panel that whoever's in it can't pair. The one outside can, through the bars
+level lab_5
+value s=99
+place at=0,0,0
+build room from="lab_room wide=12 deep=14 high=6 n=4 s=$s" at=0,0,0
+build ledge from="lab_block wide=3.6 deep=4 high=2.6" at=-4.2,0,2.6
+build step_a from="lab_block wide=1.5 deep=1.2 high=0.9" at=-5.2,0,-1.2
+build step_b from="lab_block wide=1.5 deep=1.2 high=1.8" at=-5.2,0,0
+build front from=lab_bars at=0,0,0.7
+build side from="lab_wall long=4.2 high=5 thick=0.2" at=2.2,0,2.7 turn=90
+build back from="lab_wall long=12 high=6 thick=0.2 d=4 dw=1.6" at=0,0,4.7
+build inside from=lab_panel at=0.1,0,4.6 turn=180 portals=yes
+door at=0.1,0,4.4 size=1.7,2.5,0.1 rise=2.1 seconds=0.6 signal=1 power=stays look=shutter
+build outside from=lab_panel at=-3.2,0,0.6 turn=180 portals=yes
+door at=-3.2,0,0.4 size=1.7,2.5,0.1 rise=2.1 seconds=0.6 signal=1 power=stays look=shutter
+button at=2.1,1.1,2 signal=1 seconds=0 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=2.07,1.56,2,2.07,4,2,2.07,4,4.57,1.1,4,4.57 signal=1
+door at=4,0,4.7 size=1.6,2.2,0.14 signal=1 slide=0.8 power=stays look=gate_leaf
+switch goal at=0,0,5.9 size=1.8,0.06,1.8 by=all stays=yes signal=2 look=plate_pad frame=plate_frame
+door at=4,0,7.15 size=1.8,2.4,0.14 signal=2 slide=0.9 power=stays look=gate_leaf
+spawn at=-0.7,0,-5.6
+spawn at=0.7,0,-5.6
+way at=0,0,-3
+way at=-3.2,0,-1.2
+way at=-5.2,0,-3
+way at=4,0,-1
+way at=4,0,3.4
+way at=4,0,5.9
+way at=0.1,0,2.6
+build light from=ceiling_light at=0,6,-4
+build light from=ceiling_light at=-3.6,6,2
+build light from=ceiling_light at=1,6,2.6
+build light from=ceiling_light at=4,6,1
+build light from=ceiling_light at=0,6,5.9
+way at=0,0,-6.2
+way at=4,0,6.5

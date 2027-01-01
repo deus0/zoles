@@ -1,0 +1,16 @@
+# a holds the store open, b brings the parcel out of it
+a go 3.4 0 -5
+a until on -2.8 1 -0.6
+b until on -2.8 1 -0.6
+b go -2.8 0 0.8
+b grab parcel
+b go -2.8 0 -1.8
+both sync
+b put 3.5 0 0.4
+b until on 2 1 3.4
+b go 2 0 4.8
+b go -0.5 0 5
+a until on 2 1 3.4
+a go 2 0 4.8
+a go 0.5 0 5
+both stay

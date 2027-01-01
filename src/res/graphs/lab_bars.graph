@@ -1,0 +1,4 @@
+# a wall in the laboratory with a barred opening: seen and shot through, not walked ([chamber_wall])
+build lab_bars
+value long=4.6 high=5
+graph file=lab_wall long=$long high=$high h=0.1 hw=1.8 hh=1.5 hy=0.7 bars=1

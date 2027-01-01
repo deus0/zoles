@@ -1,0 +1,45 @@
+# 6, two layers: an oven each, lit by two buttons pushed at once, and both done at once. What's left in burns
+level cake_6
+value s=99
+place at=0,0,0
+build room from="cake_room wide=13 deep=14 high=3.4 n=0 s=$s" at=0,0,0
+build end from="cake_wall long=13 high=3.4 d=0" at=0,0,3.4
+crate plain at=-4.6,0.7,-5.9 size=0.38,0.24,0.38 mass=2 look=batter kind=plain
+crate dark at=4.6,0.7,-5.9 size=0.38,0.24,0.38 mass=2 look=batter_dark kind=dark
+build stand_a from="cake_block wide=1.2 deep=1 high=0.7" at=-4.6,0,-6.1
+build stand_b from="cake_block wide=1.2 deep=1 high=0.7" at=4.6,0,-6.1
+crate low at=0,0,0 size=0.38,0.26,0.38 mass=2 look=sponge kind=low made=yes
+crate top at=0,0,0 size=0.38,0.26,0.38 mass=2 look=sponge_dark kind=top made=yes
+maker oven_a at=-4.6,0,-1 size=0.8,0.7,0.8 takes=plain gives=low seconds=3 burns=7 signal=1 look=oven lit=machine_glow
+maker oven_b at=4.6,0,-1 size=0.8,0.7,0.8 takes=dark gives=top seconds=3 burns=7 signal=1 look=oven lit=machine_glow
+button at=-6.5,1.1,-2.6 signal=1 seconds=5 turn=90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=6.5,1.1,-2.6 signal=1 seconds=5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=-6.47,1,-2.6,-6.47,0.02,-2.6,-6.47,0.02,-1,-5.1,0.02,-1 signal=1
+wire path=6.47,1,-2.6,6.47,0.02,-2.6,6.47,0.02,-1,5.1,0.02,-1 signal=1
+crate cake at=0,0,0 size=0.42,0.34,0.42 mass=2 look=cake_layers kind=cake made=yes
+maker icer at=0,0,0.4 size=0.8,0.7,0.8 takes=low,top gives=cake seconds=2 look=icer lit=machine_glow
+build board from="recipe_board a=sponge b=sponge_dark gives=iced_cake" at=-3.4,1.6,3.28 turn=180
+switch tray at=2.6,0,2.2 size=0.9,0.06,0.9 kind=cake signal=2 look=plate_pad frame=plate_frame
+door at=0,0,3.4 size=1.4,2.2,0.12 signal=2 slide=0.7 power=stays look=cake_leaf
+switch goal at=0,0,5.3 size=1.8,0.06,1.8 by=all stays=yes signal=3 look=plate_pad frame=plate_frame
+door at=0,0,7.15 size=1.8,2.4,0.12 signal=3 slide=0.9 power=stays look=cake_leaf
+spawn at=-0.7,0,-6
+spawn at=0.7,0,-6
+way at=-1.6,0,-4.4
+way at=1.6,0,-4.4
+way at=-4.6,0,-4.4
+way at=4.6,0,-4.4
+way at=-4.6,0,-2.6
+way at=4.6,0,-2.6
+way at=-1.6,0,0.4
+way at=1.6,0,0.4
+way at=0,0,1.9
+way at=0,0,4.6
+build light from=ceiling_light at=-4.4,3.4,-4
+build light from=ceiling_light at=0,3.4,-4
+build light from=ceiling_light at=4.4,3.4,-4
+build light from=ceiling_light at=-3,3.4,1
+build light from=ceiling_light at=3,3.4,1
+build light from=ceiling_light at=0,3.4,5.2
+way at=0,0,-6.2
+way at=0,0,6.5

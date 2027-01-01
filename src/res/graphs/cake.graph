@@ -1,0 +1,9 @@
+# the cake factory: seven puzzles of things to mix, bake and ice, and a birthday at its end. Each is a file of its own and can be played alone (--level cake_1). North is +z
+level cake
+graph file=cake_1 s=99 at=0,0,0
+graph file=cake_2 s=0 at=0,0,13.8
+graph file=cake_3 s=0 at=0,0,29.6
+graph file=cake_4 s=0 at=3,0,45.4
+graph file=cake_5 s=0 at=3,0,60.2
+graph file=cake_6 s=0 at=6.2,0,75
+graph file=cake_7 s=0 at=6.2,0,90.3

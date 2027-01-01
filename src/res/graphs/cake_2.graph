@@ -1,0 +1,35 @@
+# 2, the oven: its gas is on only while a plate far from it is held, and what's in it burns soon after it's done
+level cake_2
+value s=99
+place at=0,0,0
+build room from="cake_room wide=12 deep=14 high=3.4 n=0 s=$s" at=0,0,0
+build split from="cake_wall long=6 high=3.4 h=0 hw=3 hh=1.1 hy=1" at=1.6,0,-4 turn=90
+build end from="cake_wall long=12 high=3.4 d=0" at=0,0,3.4
+switch gas at=4.6,0,-5.8 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+wire path=5.32,0.02,-5.8,5.97,0.02,-5.8,5.97,0.02,3.28,-4,0.02,3.28,-4,0.02,2.5 signal=1
+crate batter at=-4.4,0.7,-4 size=0.38,0.24,0.38 mass=2 look=batter kind=batter
+build shelf from="cake_block wide=1 deep=1.4 high=0.7" at=-4.4,0,-4
+crate at=0,0,0 size=0.38,0.26,0.38 mass=2 look=sponge kind=sponge made=yes
+maker oven at=-4,0,2 size=0.8,0.7,0.8 takes=batter gives=sponge seconds=5 burns=4.5 signal=1 look=oven lit=machine_glow
+switch tray at=2.4,0,1.8 size=0.9,0.06,0.9 kind=sponge signal=2 look=plate_pad frame=plate_frame
+build sign from="sponge size=0.5 high=0.3 deep=0.06" at=2.4,1.3,3.26
+door at=0,0,3.4 size=1.4,2.2,0.12 signal=2 slide=0.7 power=stays look=cake_leaf
+switch goal at=0,0,5.3 size=1.8,0.06,1.8 by=all stays=yes signal=3 look=plate_pad frame=plate_frame
+door at=0,0,7.15 size=1.8,2.4,0.12 signal=3 slide=0.9 power=stays look=cake_leaf
+spawn at=-1.7,0,-6
+spawn at=0.4,0,-6
+way at=0,0,-5
+way at=0,0,-0.2
+way at=4,0,-0.2
+way at=4.4,0,-4
+way at=-3.2,0,-4
+way at=-2.8,0,1.6
+way at=0,0,1.8
+way at=0,0,4.6
+build light from=ceiling_light at=-2.5,3.4,-4.5
+build light from=ceiling_light at=4,3.4,-4
+build light from=ceiling_light at=-3,3.4,0.8
+build light from=ceiling_light at=2.5,3.4,0.8
+build light from=ceiling_light at=0,3.4,5.2
+way at=0,0,-6.2
+way at=0,0,6.5

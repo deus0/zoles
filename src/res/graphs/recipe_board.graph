@@ -1,0 +1,22 @@
+# a board on a wall that says how in pictures: two things, an arrow, and what they make. Out to the north
+build recipe_board
+value a=egg b=flour gives=batter tint=196,90,110
+material board_look color=252,250,244
+material rim_look color=$tint
+box board at=0,0,0.02 size=2.3,0.8,0.04
+apply material of=board material=board_look
+box rim at=0,-0.05,0.02 size=2.4,0.05,0.07
+box rim_top at=0,0.8,0.02 size=2.4,0.05,0.07
+box dot_a at=-0.55,0.38,0.05 size=0.14,0.035,0.02
+box dot_b at=-0.55,0.3275,0.05 size=0.035,0.14,0.02
+box shaft at=0.26,0.38,0.05 size=0.24,0.04,0.02
+prism head at=0,0,0 size=0.2,0.13,0.02
+transform of=head turn=0,0,-90 at=0.38,0.4,0.05
+combine rims of=rim,rim_top,dot_a,dot_b,shaft,head
+apply material of=rims material=rim_look
+combine all of=board,rims
+generate mesh whole of=all
+spawn mesh of=whole solid=no
+graph file=$a at=-0.88,0.2,0.1 scale=1,1,0.3
+graph file=$b at=-0.2,0.2,0.1 scale=1,1,0.3
+graph file=$gives at=0.8,0.2,0.1 scale=1,1,0.3

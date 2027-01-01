@@ -1,0 +1,15 @@
+# an egg cracked: its yolk in a glass
+build yolk
+value size=0.32 high=0.26 deep=0.32
+texture yolk_skin from=icing
+material glass_look color=200,225,235 alpha=0.45
+material yolk_look texture=yolk_skin color=255,184,40 glow=0.05 rough=0.15
+revolve glass points=0,0,$size*0.36,0,$size*0.48,$high,$size*0.44,$high,$size*0.33,0.02,0,0.02 sides=24
+apply material of=glass material=glass_look
+ball yellow at=0,$high*0.12,0 size=$size*0.68,$high*0.75,$size*0.68 sides=16
+apply material of=yellow material=yolk_look
+combine all of=yellow,glass
+uv mapping of=all as=box size=0.5
+recalculate normals of=all angle=50
+generate mesh whole of=all
+spawn mesh of=whole solid=no

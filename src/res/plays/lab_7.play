@@ -1,0 +1,24 @@
+# b up the field, then a through the panels b has opened up
+a go 4.4 0 -6.4
+b go -4.5 0 -1.8
+both sync
+b walk -4.5 2.6
+b go 3.2 3.6 3
+both sync
+a go 0 0 -7
+a shoot 0 -3.4 4.7 4.2
+a shoot 1 2.4 1.1 1.5
+a go -3.4 3.6 2.8
+a go -5.2 3.6 2.8
+b go 5.2 3.6 2.8
+both sync
+a push -6 4.7 2.8
+b push 6 4.7 2.8
+both until on 0 4.7 4.45
+a go -0.4 3.6 2.6
+b go 0.5 3.6 2.4
+both sync
+a walk -0.4 7
+b wait 1.5
+b walk 0.4 7
+both stay

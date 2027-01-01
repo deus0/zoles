@@ -1,0 +1,11 @@
+# a robot at each button, pushed at once
+a go -3.3 0 -2
+b go 3.3 0 -2
+both sync
+a push -4 1.1 -2
+b push 4 1.1 -2
+both go 0 0 0
+both sync
+a go -0.4 0 3.8
+b go 0.4 0 3.8
+both stay

@@ -1,0 +1,45 @@
+# 6, the post: two rooms and a hatch between them no one fits through. Each has the other's parcel
+level office_6
+value s=99
+place at=0,0,0
+build room from="office_room wide=11 deep=14 high=3 n=0 s=$s" at=0,0,0
+build front_w from="office_wall long=5.5 d=0" at=-2.75,0,-3.6
+build front_e from="office_wall long=5.5 d=0" at=2.75,0,-3.6
+build split from="office_wall long=7.2 h=0 hw=2.6 hh=1 hy=0.68" at=0,0,0 turn=90
+build back_w from="office_wall long=5.5 d=0" at=-2.75,0,3.6
+build back_e from="office_wall long=5.5 d=0" at=2.75,0,3.6
+build counter from="office_block wide=0.6 deep=2.5 high=0.64" at=0,0,0
+button at=5.5,1.1,-5.4 signal=1 seconds=2.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=0.1,1.1,2.9 signal=1 seconds=2.5 turn=90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=5.5,1.1,2.4 signal=2 seconds=2 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+door at=2.75,0,-3.6 size=1.4,2.2,0.12 signal=1 slide=0.7 seconds=0.4 power=any look=office_leaf
+door at=-2.75,0,-3.6 size=1.4,2.2,0.12 signal=2 slide=0.7 seconds=0.4 look=office_leaf
+wire path=5.47,1.56,-5.4,5.47,2.5,-5.4,5.47,2.5,-3.72,3.5,2.5,-3.72 signal=1
+wire path=5.47,1.56,2.4,5.47,2.8,2.4,5.47,2.8,-3.48,-2,2.8,-3.48 signal=2
+crate blue at=-4.4,0,-1.6 size=0.4,0.36,0.36 mass=4 look=mail_blue kind=blue
+crate red at=4.4,0,-1.6 size=0.4,0.36,0.36 mass=4 look=mail_red kind=red
+switch red at=-4.3,0,2 size=1.1,0.06,1.1 by=crate kind=red signal=3 look=plate_pad frame=plate_frame
+switch blue at=4.3,0,2 size=1.1,0.06,1.1 by=crate kind=blue signal=3 look=plate_pad frame=plate_frame
+build red_sign from="mail_red size=0.5 high=0.45 deep=0.06" at=-4.2,1.3,3.47
+build blue_sign from="mail_blue size=0.5 high=0.45 deep=0.06" at=4.2,1.3,3.47
+door at=-2.75,0,3.6 size=1.4,2.2,0.12 signal=3 slide=0.7 look=office_leaf
+door at=2.75,0,3.6 size=1.4,2.2,0.12 signal=3 slide=0.7 look=office_leaf
+switch goal at=0,0,5.4 size=1.8,0.06,1.8 by=all stays=yes signal=4 look=plate_pad frame=plate_frame
+door at=0,0,7.15 size=1.8,2.4,0.12 signal=4 slide=0.9 power=stays look=office_leaf
+spawn at=-0.7,0,-6
+spawn at=0.7,0,-6
+way at=0,0,-5.2
+way at=-2.75,0,-5
+way at=2.75,0,-5
+way at=-2.75,0,-2.2
+way at=2.75,0,-2.2
+way at=-2.75,0,0.6
+way at=2.75,0,0.6
+way at=-2.75,0,5.2
+way at=2.75,0,5.2
+build light from=ceiling_light at=0,3,-5.3
+build light from=ceiling_light at=-2.75,3,0
+build light from=ceiling_light at=2.75,3,0
+build light from=ceiling_light at=0,3,5.3
+way at=0,0,-6.2
+way at=0,0,6.5

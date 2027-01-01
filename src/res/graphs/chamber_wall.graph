@@ -1,0 +1,30 @@
+# a wall in a room, solid, along x: long, high, thick. d: where its doorway's middle is, 99 none, dw and dh its size
+#  - h: where a hole in it is, 99 none, hw and hh its size, hy how high over the floor: to see, shoot or hand things through. bars=1: no one gets through it, a shot does
+build chamber_wall
+value long=7 high=3 thick=0.2 d=99 dw=1.4 dh=2.2 h=99 hw=1.6 hh=1 hy=1 bars=0
+value walls=plaster wall=236,226,200 low=120,90,60 tile=2 bright=1.15
+texture wall_skin from=$walls
+material wall_look texture=wall_skin color=$wall brightness=$bright
+material low_look color=$low
+box side at=0,0,0 size=$long,$high,$thick
+cut of=side at=$d,0,0 size=$dw,$dh,1 if=less($d,50)
+cut of=side at=$h,$hy,0 size=$hw,$hh,1 if=less($h,50)
+uv mapping of=side as=box size=$tile
+apply material of=side material=wall_look
+bake light of=side size=0.6 reach=1 ground=no
+generate mesh whole of=side
+spawn mesh of=whole
+box rim_low at=$h,$hy-0.035,0 size=$hw+0.1,0.05,$thick+0.08
+box rim_top at=$h,$hy+$hh-0.015,0 size=$hw+0.1,0.05,$thick+0.08
+box rim_a at=$h-$hw/2-0.01,$hy,0 size=0.05,$hh,$thick+0.08
+box rim_b at=$h+$hw/2+0.01,$hy,0 size=0.05,$hh,$thick+0.08
+combine rims of=rim_low,rim_top,rim_a,rim_b
+apply material of=rims material=low_look
+generate mesh rim of=rims
+spawn mesh of=rim solid=no if=less($h,50)
+each i=1,4
+cylinder bar at=$h-$hw/2+$hw*$i/5,$hy,0 size=0.03,$hh,0.03 sides=8
+apply material of=bar material=low_look
+generate mesh bar_drawn of=bar
+spawn mesh of=bar_drawn solid=no if=$bars
+next

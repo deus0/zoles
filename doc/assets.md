@@ -33,6 +33,20 @@ Modern sci-fi, a little more real than Portal and a little less cute, still a li
 | 9 | Energy bridge emitter | puzzles to come | `bridge_emitter` | made; a bridge to walk on is to come |
 | 10 | Office workstation | the office at the start | `workstation` | made, in use: `office_desk`, six in the office |
 
+## The chambers' own
+
+Seen in play, not yet given their last materials.
+
+| For | Files |
+| :--- | :--- |
+| The hub | `hub_arch`, `lamp_done`, `cabin` (the lift between levels) |
+| Rooms | `chamber_room` and `chamber_wall`, dressed by `office_room`, `lab_room`, `cake_room` and their `_wall`, `_block`, `_leaf` |
+| The office | `wall_button`, `mail_box`, `mail_red`, `mail_blue`, `gun_stand` |
+| The laboratory | `lab_panel`, `lab_bars`, `turret`, `field_ring`, `shutter` |
+| Food | `egg`, `yolk`, `flour`, `batter`, `batter_dark`, `sponge`, `sponge_dark`, `dye`, `candle`, `iced_cake` |
+| Machines | `cracker`, `mixer`, `oven`, `icer`, `machine_glow`, `recipe_board`, `dye_board` |
+| The party | `party_table`, `party_banner`, `balloons` |
+
 ## Robots
 
 | Model | File | State |

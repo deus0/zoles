@@ -1,0 +1,22 @@
+# half of a sliding door of the office, the west one, around the middle of its doorway: turned over it's the other half
+build office_leaf
+value wide=1.4 high=2.2
+texture skin from=wood
+material face_look texture=skin color=168,112,68 brightness=1.1
+material trim_look color=78,70,62
+material glass_look color=160,205,220 alpha=0.35
+value half=$wide/2 mid=0-$wide/4
+box slab at=$mid,0,0 size=$half-0.01,$high,0.07
+cut of=slab at=$mid,$high/2-0.45,0 size=$half*0.5,0.9,1
+uv mapping of=slab as=box size=1
+apply material of=slab material=face_look
+box pane at=$mid,$high/2-0.45,0 size=$half*0.5,0.9,0.02
+apply material of=pane material=glass_look
+box edge at=-0.03,0,0 size=0.05,$high,0.1
+box bar_low at=$mid,0.03,0 size=$half-0.02,0.1,0.1
+box bar_top at=$mid,$high-0.13,0 size=$half-0.02,0.1,0.1
+combine trims of=edge,bar_low,bar_top
+apply material of=trims material=trim_look
+combine all of=slab,trims,pane
+generate mesh leaf of=all
+spawn mesh of=leaf solid=no

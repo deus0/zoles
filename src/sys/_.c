@@ -1,8 +1,17 @@
+#include "progress.c"
 #include "start.c"
 #include "pal.c"
 #include "gun.c"
+#include "play.c"
+#include "travel.c"
 
 static void zox_systems_zoles(ecs* world) {
+    zox_system_immediate(
+        progress_system,
+        zoxp_writable,
+        0
+    );
+    zox_disable(zox_id(progress_system));
     // main thread: it spawns
     zox_system_1(
         zoles_start_system,
@@ -15,6 +24,21 @@ static void zox_systems_zoles(ecs* world) {
         robot_gun_system,
         zoxp_spawn,
         [in] zoxgame.GunBand
+    );
+    // main thread: it gives orders, which are read and written there
+    zox_system_1(
+        play_system,
+        zoxp_spawn,
+        [out] zoxgame.PlayState,
+        [out] zoxgame.PlayBegan,
+        [out] zoxgame.PlayPart,
+        [out] zoxgame.PlayIdle
+    );
+    // main thread: a level goes and another's spawned
+    zox_system_1(
+        zoles_travel_system,
+        zoxp_spawn,
+        [out] zoxgame.TravelsTo
     );
     // main thread: one told to says things and shoots
     zox_system_1(

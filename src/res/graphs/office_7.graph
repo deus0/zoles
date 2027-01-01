@@ -1,0 +1,43 @@
+# 7, the way out: all of the office at once. Behind the last door there's no street, but concrete and a pair of portal guns
+level office_7
+value s=99
+place at=0,0,0
+build room from="office_room wide=12 deep=13 high=5.4 n=0 s=$s" at=0,0,0
+build store from="office_wall long=3 d=0" at=4.5,0,1
+build store_side from="office_wall long=5.5" at=3,0,3.75 turn=90
+build balcony from="office_block wide=3.4 deep=3.4 high=2.7" at=-4.3,0,3.4
+switch hold at=-4.4,0,-5 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+door at=4.5,0,1 size=1.4,2.2,0.12 signal=1 slide=0.7 seconds=0.5 look=office_leaf
+wire path=-3.68,0.02,-5,5.97,0.02,-5,5.97,2.5,-5,5.97,2.5,0.88,5.2,2.5,0.88 signal=1
+crate parcel at=4.9,0,4.6 size=0.4,0.36,0.36 mass=4 look=mail_box kind=parcel
+switch scale at=0,0,-1 size=1.1,0.06,1.1 by=crate signal=2 look=plate_pad frame=plate_frame
+lift at=-4.3,0,0.75 size=1.6,0.15,1.6 rise=2.55 seconds=1.6 signal=2 look=lift_platform frame=lift_frame
+wire path=0,0.02,-0.28,0,0.02,0.9,-3.4,0.02,0.9 signal=2
+button at=-6,3.8,3.8 signal=3 seconds=1.5 turn=90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=6,1.1,-2.4 signal=3 seconds=1.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=-5.97,4.26,3.8,-5.97,4.8,3.8,-5.97,4.8,6.47,0,4.8,6.47,0,2.5,6.47 signal=3
+wire path=5.97,1.56,-2.4,5.97,4.9,-2.4,5.97,4.9,6.47,0,4.9,6.47 signal=3
+door at=0,0,6.65 size=1.8,2.4,0.12 signal=3 slide=0.9 power=stays look=office_leaf
+build lab from="lab_room wide=9 deep=7 high=5 s=0 n=99" at=0,0,10.3
+switch guns at=0,0,9 signal=9 size=1.4,0.06,1.4 stays=yes look=gun_stand tells="guns;done 1"
+build panel_a from=lab_panel at=4.5,0,10.3 turn=-90 portals=yes
+build panel_b from=lab_panel at=-4.5,0,10.3 turn=90 portals=yes
+switch goal at=0,0,12 size=1.8,0.06,1.8 by=all stays=yes signal=4 look=plate_pad frame=plate_frame tells="go hub"
+build window from=observation_window at=0,3.2,13.76 turn=180
+spawn at=-0.7,0,-5.6
+spawn at=0.7,0,-5.6
+way at=0,0,-4
+way at=4.5,0,-0.4
+way at=4.5,0,2.4
+way at=-4.3,0,-1
+way at=0,0,1
+way at=0,0,5.4
+way at=-4.3,2.7,3
+way at=-1.6,0,4
+way at=-1.4,0,8.6
+way at=1.4,0,8.6
+way at=0,0,11
+build light from=ceiling_light at=0,5.4,-3.5
+build light from=ceiling_light at=0,5.4,2
+build light from=ceiling_light at=0,5,10.3
+way at=0,0,-5.7

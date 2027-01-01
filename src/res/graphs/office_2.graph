@@ -1,0 +1,29 @@
+# 2, plates: a door is open only while someone stands for it. One holds the way for the other, who holds another on the far side
+level office_2
+value s=99
+place at=0,0,0
+build room from="office_room wide=8 deep=14 high=3 n=0 s=$s" at=0,0,0
+build wall_w from="office_wall long=4 d=-0.5" at=-2,0,0.5
+build wall_e from="office_wall long=4 d=0.5" at=2,0,0.5
+switch first at=2.8,0,-5.2 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+door at=-2.5,0,0.5 size=1.4,2.2,0.12 signal=1 slide=0.7 seconds=0.5 look=office_leaf
+wire path=2.08,0.02,-5.2,-3.97,0.02,-5.2,-3.97,2.5,-5.2,-3.97,2.5,0.38,-3.2,2.5,0.38 signal=1
+switch second at=-2.8,0,4 size=1.2,0.06,1.2 signal=2 look=plate_pad frame=plate_frame
+door at=2.5,0,0.5 size=1.4,2.2,0.12 signal=2 slide=0.7 seconds=0.5 look=office_leaf
+wire path=-2.8,0.02,3.28,-2.8,0.02,2.5,3.97,0.02,2.5,3.97,2.5,2.5,3.97,2.5,0.62,3.2,2.5,0.62 signal=2
+switch goal at=0,0,5.4 size=1.8,0.06,1.8 by=all stays=yes signal=3 look=plate_pad frame=plate_frame
+door at=0,0,7.15 size=1.8,2.4,0.12 signal=3 slide=0.9 power=stays look=office_leaf
+spawn at=-0.7,0,-6
+spawn at=0.7,0,-6
+way at=0,0,-4.5
+way at=-2.5,0,-1
+way at=2.5,0,-1
+way at=-2.5,0,2
+way at=2.5,0,2
+way at=0,0,4.5
+build desk from="office_desk mug=90,150,90" at=-2.9,0,-2.9
+build light from=ceiling_light at=0,3,-4.5
+build light from=ceiling_light at=0,3,-1.3
+build light from=ceiling_light at=0,3,4
+way at=0,0,-6.2
+way at=0,0,6.5

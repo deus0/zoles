@@ -1,0 +1,16 @@
+# chocolate batter in its tin
+build batter_dark
+value size=0.4 high=0.24 deep=0.4
+texture metal from=brushed
+texture icing_skin from=icing
+material tin_look texture=metal color=150,156,166 metal=1 rough=0.35
+material cake_look texture=icing_skin color=120,74,48 rough=0.5
+revolve tin points=0,0,$size*0.42,0,$size*0.49,$high*0.8,$size*0.46,$high*0.8,$size*0.4,0.02,0,0.02 sides=24
+apply material of=tin material=tin_look
+revolve inside points=0,0.02,$size*0.41,0.02,$size*0.455,$high*0.62,0,$high*0.62 sides=24
+apply material of=inside material=cake_look
+combine all of=tin,inside
+uv mapping of=all as=box size=0.5
+recalculate normals of=all angle=40
+generate mesh whole of=all
+spawn mesh of=whole solid=no

@@ -1,0 +1,4 @@
+# a cake of two layers, one of them chocolate ([iced_cake])
+build cake_layers
+value size=0.44 high=0.36 deep=0.44
+graph file=iced_cake size=$size high=$high deep=$deep icing=250,160,190 inside=84,48,32

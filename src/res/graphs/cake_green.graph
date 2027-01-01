@@ -1,0 +1,4 @@
+# a cake iced green ([iced_cake])
+build cake_green
+value size=0.44 high=0.36 deep=0.44
+graph file=iced_cake size=$size high=$high deep=$deep icing=90,190,96

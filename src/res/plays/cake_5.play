@@ -1,0 +1,32 @@
+# a lets b through, loads the belt and runs it
+b go 3.7 0 -1.2
+a go 4.6 0 -5.4
+both sync
+a push 5.5 1.1 -5.6
+b until on 3.7 1 0
+b go 3.7 0 1.6
+b go -1 0 2.6
+a go -3.6 0 -5
+a grab sponge
+a go -2.3 0 -3.6
+a put -2.3 0.7 -2.55
+a go 4.4 0 -5.6
+a wait 5
+both sync
+b wait 1
+b grab sponge
+b go -2.9 0 4.3
+b put -3.95 0.7 4.95
+b go -1.2 0 5
+b grab egg
+b go -2.9 0 4.6
+b put -3.95 0.7 5.05
+b wait 2.5
+b grab cake
+b put 0.4 0 4
+both sync
+a until on 3.7 1 0
+a go 3.7 0 1.6
+a go 3.6 0 5.4
+b go 2.8 0 5.4
+both stay

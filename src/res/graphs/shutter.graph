@@ -1,0 +1,16 @@
+# a shutter in front of a panel: slats, striped at its foot
+build shutter
+value wide=1.7 high=2.5
+texture skin from=galvanised
+texture stripes from=hazard
+material slat_look texture=skin color=metal:118,126,140 metal=0.7 rough=0.5
+material mark_look texture=stripes color=counter:240,180,50
+box slat at=0,0.16,0 size=$wide,0.14,0.06 bevel=0.02
+repeat of=slat count=$high/0.16-1 at=0,0.16,0
+apply material of=slat material=slat_look
+box foot at=0,0,0 size=$wide,0.15,0.09
+apply material of=foot material=mark_look
+combine all of=slat,foot
+uv mapping of=all as=box size=0.5
+generate mesh whole of=all
+spawn mesh of=whole solid=no

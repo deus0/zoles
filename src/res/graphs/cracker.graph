@@ -1,0 +1,29 @@
+# an egg cracker: two blades over a cup. What goes in is put on its top, and what it makes is there after
+build cracker
+value size=0.9
+texture steel_skin from=steel
+texture enamel_skin from=enamel
+material body_look texture=enamel_skin color=250,214,110 rough=0.25
+material steel_look texture=steel_skin color=226,230,234 metal=0.9 rough=0.3
+material dark_look color=40,42,48
+material mark_look color=255,255,255
+box body at=0,0.08,0 size=$size-0.04,0.72,$size-0.04 bevel=0.03
+apply material of=body material=body_look
+box foot at=0,0,0 size=$size-0.12,0.08,$size-0.12
+apply material of=foot material=dark_look
+box lid at=0,0.8,0 size=$size,0.1,$size bevel=0.015
+ring cup points=$size*0.2,0.9,$size*0.26,0.9,$size*0.26,0.93,$size*0.2,0.93 sides=20
+box post at=0-$size*0.4,0.9,0 size=0.07,0.62,0.07
+mirror of=post axis=x
+box bar at=0,1.48,0 size=$size*0.87,0.07,0.07
+prism blade at=0,1.34,0 size=0.05,0.14,0.3
+transform of=blade turn=0,0,180 at=0,2.82,0
+combine steels of=lid,cup,post,bar,blade
+apply material of=steels material=steel_look
+combine all of=body,foot,steels
+uv mapping of=all as=box size=0.6
+recalculate normals of=all angle=35
+# as high as hands carry things: 0.7
+transform of=all scale=1,0.778,1
+generate mesh whole of=all
+spawn mesh of=whole solid=no

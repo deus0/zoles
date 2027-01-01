@@ -1,0 +1,32 @@
+# a holds the crate ahead, b walks in its shadow
+a go -3 0 -6
+a grab
+a go -1.6 0 -6.7
+b go 1.6 0 -7.6
+both sync
+a walk 0 -6.7
+b wait 1.2
+b walk 0 -7.7
+both sync
+a walk 0 1.9
+b wait 0.3
+b walk 0 1.1
+both sync
+b walk 1.8 2.3
+b go 4.6 0 4
+both sync
+a drop
+a go -3 0 2.9
+a go -4.8 0 4.2
+both sync
+a push -5.5 1.1 4.2
+b push 5.5 1.1 4.2
+both until on 0 1 5.4
+a walk -1.1 4.9
+b wait 2
+b walk 1.1 4.9
+a walk -0.4 5
+a walk -0.4 7
+b walk 0.4 5
+b walk 0.4 7
+both stay

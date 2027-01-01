@@ -1,0 +1,13 @@
+# leapfrog past the turrets
+a go 3.4 0 -6.6
+both sync
+b go -3.4 0 -4.6
+b walk -3.4 4.6
+b go -3.2 0 6
+both sync
+a go 3.4 0 -4.6
+a walk 3.4 4.6
+a go 0.5 0 6.6
+both sync
+b go -0.5 0 6.6
+both stay

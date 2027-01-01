@@ -1,0 +1,9 @@
+# the laboratory: portals, turrets and gravity fields, seven puzzles. Each is a file of its own and can be played alone (--level lab_1). North is +z
+level lab
+graph file=lab_1 s=99 at=0,0,0
+graph file=lab_2 s=0 at=2,0,15.8
+graph file=lab_3 s=0 at=2,0,32.6
+graph file=lab_4 s=0 at=2,0,49.4
+graph file=lab_5 s=0 at=2,0,64.7
+graph file=lab_6 s=0 at=6,0,80.5
+graph file=lab_7 s=0 at=6,0,97.8

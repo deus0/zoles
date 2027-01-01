@@ -6,6 +6,8 @@ It makes up its mind a few times a second, by the chamber they're in (the first 
  2. it can get to the last plate: it waits on it
  3. a plate anyone can press, not held by someone else: it stands on it
  4. else it follows the player
+Before all that: a plate it's on is held for as long as the player would be shut in without it, and one that lets them out is gone to.
+What it walks to it has to get to with its own plate let go of: a door that holds open is shut by then.
 It gets about by the level's own ways, and through whatever portals are open: with nobody to tell it to (friend.c) it opens none itself.
 */
 #define pal_thinks 0.25f            // seconds between
@@ -13,6 +15,7 @@ It gets about by the level's own ways, and through whatever portals are open: wi
 #define pal_grabs 0.62f             // metres from a crate's middle it takes hold of it
 #define pal_grab_tries 10           // thoughts it gives its hands to get hold of a crate, then it goes round it a bit
 #define pal_round_tries 4
+#define pal_carries_turn 0.35f       // radians it's ahead of its facing at most, carrying
 #define pal_stall_time 1.2f         // seconds before it jumps
 
 // a pal making up its mind
@@ -22,6 +25,7 @@ typedef struct {
     float3 feet;
     float3 way;
     float close;
+    entity holds;       // the plate it's on, off once it goes
 } pal_mind;
 
 static float pal_across(float3 a, float3 b) {
@@ -30,7 +34,7 @@ static float pal_across(float3 a, float3 b) {
 
 // walks to a place, if there's a way: in at a portal once it's in front of it
 static byte pal_goes(pal_mind* m, float3 to, float close) {
-    const level_path path = level_path_find(m->world, m->feet, to);
+    const level_path path = level_path_find_with(m->world, m->feet, to, m->holds, 0);
     if (!path.found) {
         return 0;
     }
@@ -54,7 +58,7 @@ static entity pal_goal(ecs* world) {
 // a plate of a chamber that isn't on, for a crate or for anyone; one it's on itself still counts
 static entity pal_switch(const pal_mind* m, byte section, byte crate) {
     ecs* world = m->world;
-    entity found = 0;
+    entity found = 0, on = 0;
     zox_each_begin(LevelSwitch);
         if (zox_has(e, SwitchAll) || zox_getv(e, LevelSection) != section || !zox_has(e, SwitchCrate) != !crate) {
             continue;
@@ -62,11 +66,13 @@ static entity pal_switch(const pal_mind* m, byte section, byte crate) {
         const float3 half = zox_getv(e, Bounds3D);
         const float3 at = zox_getv(e, LevelRest);
         const byte mine = fabsf(at.x - m->feet.x) < half.x && fabsf(at.z - m->feet.z) < half.z && fabsf(at.y - m->feet.y) < 0.5f;
-        if (!zox_has(e, SwitchOn) || (mine && !crate)) {
+        if (mine && !crate) {
+            on = e;             // it stays on that one
+        } else if (!zox_has(e, SwitchOn) && !zox_has(e, SwitchTold) && !zox_has(e, LevelButton)) {
             found = e;
         }
     zox_each_end();
-    return found;
+    return on ? on : found;
 }
 
 static byte pal_crate_held_by_another(ecs* world, entity pal, entity crate) {
@@ -126,7 +132,7 @@ static byte pal_carries(pal_mind* m, entity plate) {
             pal_crate_placed(world, e)) {
             continue;
         }
-        const level_path path = level_path_find(world, m->feet, pal_crate_feet(world, e));
+        const level_path path = level_path_find_with(world, m->feet, pal_crate_feet(world, e), m->holds, 0);
         const float length = path.found ? path.length : pal_across(m->feet, zox_getv(e, Position3D)) < pal_grabs ? 0 : FLT_MAX;
         if (length < closest) {
             closest = length;
@@ -162,12 +168,77 @@ static byte pal_carries(pal_mind* m, entity plate) {
 
 #include "friend.c"
 
+// a plate one has to stay on for it to do anything
+static byte pal_plate_held(ecs* world, entity e) {
+    return !zox_has(e, SwitchAll) && !zox_has(e, SwitchCrate) && !zox_has(e, SwitchStays) && !zox_has(e, SwitchTold) && !zox_has(e, LevelButton) &&
+        !zox_valid(zox_get_link(world, e, LevelKindLink));
+}
+
+// the one it's on
+static entity pal_plate_under(const pal_mind* m) {
+    ecs* world = m->world;
+    entity found = 0;
+    zox_each_begin(LevelSwitch);
+        const float3 at = zox_getv(e, LevelRest), half = zox_getv(e, Bounds3D);
+        if (pal_plate_held(world, e) && zox_has(e, SwitchOn) && level_over(at, half, m->feet, 0)) {
+            found = e;
+        }
+    zox_each_end();
+    return found;
+}
+
+// can the player get to it, or on to the last plate, with a switch on or off
+static byte pal_player_gets(const pal_mind* m, float3 player, entity goal, entity sw, byte on) {
+    ecs* world = m->world;
+    return level_path_find_with(world, player, m->feet, sw, on).found ||
+        (goal && level_path_find_with(world, player, zox_getv(goal, LevelRest), sw, on).found);
+}
+
+// the player's shut in, or would be: it holds the plate that lets them out. 0 they're not, or nothing it can get to does
+static byte pal_lets_out(pal_mind* m, entity goal) {
+    ecs* world = m->world;
+    const entity character = zox_get_link(world, zox_players[0], CharacterLink);
+    if (!zox_valid(character)) {
+        return 0;
+    }
+    float3 player = zox_getv(character, Position3D);
+    player.y -= zox_getv(character, Bounds3D).y;
+    if (pal_player_gets(m, player, goal, m->holds, 0)) {
+        return 0;
+    }
+    if (m->holds && pal_player_gets(m, player, goal, m->holds, 1)) {
+        m->way = zox_getv(m->holds, LevelRest);
+        m->close = 0.2f;
+        return 1;
+    }
+    byte goes = 0;
+    zox_each_begin(LevelSwitch);
+        const byte button = zox_has(e, LevelButton);
+        if (goes || zox_has(e, SwitchOn) || !(button || pal_plate_held(world, e)) || !pal_player_gets(m, player, goal, e, 1)) {
+            continue;
+        }
+        const float3 at = zox_getv(e, LevelRest);
+        if (!button) {
+            goes = pal_goes(m, at, 0.2f);
+        } else if (pal_goes(m, pal_short_of(m, at), 0.1f) || pal_across(m->feet, at) < pal_pushes_from) {
+            char words[64];
+            snprintf(words, sizeof(words), "push %.2f %.2f %.2f", at.x, at.y, at.z);
+            goes = friend_told(friend_mind_of(world, m->e), words);
+        }
+    zox_each_end();
+    return goes;
+}
+
 static void pal_decides(pal_mind* m) {
     ecs* world = m->world;
     if (friend_decides(m)) {
         return;
     }
+    m->holds = pal_plate_under(m);
     const entity goal = pal_goal(world);
+    if (pal_lets_out(m, goal)) {
+        return;
+    }
     if (goal) {
         const byte section = zox_getv(goal, LevelSection);
         const entity weight = pal_switch(m, section, 1);
@@ -216,7 +287,7 @@ void pal_think_system(iter* it) {
             continue;
         }
         thought->value = zox_current_time;
-        pal_mind m = { world, e, position->value, way->value, close->value };
+        pal_mind m = { world, e, position->value, way->value, close->value, 0 };
         m.feet.y -= half->value.y;
         pal_decides(&m);
         way->value = m.way;
@@ -249,10 +320,21 @@ void pal_walk_system(iter* it) {
         zox_sys_o(PalStalled, stuck);
         const float3 to = { way->value.x - position->value.x, 0, way->value.z - position->value.z };
         const float away = float3_length(to);
-        if (away > 0.05f) {
-            face->value = float3_scale(to, 1 / away);
+        byte turned = 1;
+        if (away > 0.2f) {      // not to a place it stands on
+            const float3 wants = float3_scale(to, 1 / away);
+            // with its hands full it turns no faster than what's in them comes round with it, and walks on once it has
+            const float3 faces = float4_rotate_float3(zox_getv(e, Rotation3D), float3_forward);
+            const float off = atan2f(wants.x * faces.z - wants.z * faces.x, wants.x * faces.x + wants.z * faces.z);
+            if (fabsf(off) > pal_carries_turn && body_held(world, e)) {
+                const float4 some = quaternion_from_axis_angle(float3_up, off > 0 ? pal_carries_turn : -pal_carries_turn);
+                face->value = float4_rotate_float3(some, (float3) { faces.x, 0, faces.z });
+                turned = 0;
+            } else {
+                face->value = wants;
+            }
         }
-        if (away < close->value) {
+        if (away < close->value || !turned) {
             move->value = float3_zero;
             stuck->value = 0;
             continue;
@@ -262,7 +344,9 @@ void pal_walk_system(iter* it) {
         stuck->value = speed < 0.3f ? stuck->value + (float) delta_time : 0;
         if (stuck->value > pal_stall_time) {
             stuck->value = 0;
-            zox_add(e, TriggerJump);
+            if (!body_held(world, e)) {     // up against what it puts that on, it isn't stuck
+                zox_add(e, TriggerJump);
+            }
         }
     }
     zox_sys_on_end();

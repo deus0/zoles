@@ -1,0 +1,16 @@
+# the portal guns on a plinth, a ring of light round it
+build gun_stand
+value size=0.9 light=glow:255,150,40
+texture concrete from=concrete
+material stone_look texture=concrete color=stone:206,210,218
+material light_look color=counter:90,190,255 glow=0.6
+box plinth at=0,0,0 size=0.5,0.85,0.5 bevel=0.04
+apply material of=plinth material=stone_look
+ring halo points=$size*0.44,0,$size*0.5,0,$size*0.5,0.03,$size*0.44,0.03 sides=32
+apply material of=halo material=light_look
+combine all of=plinth,halo
+uv mapping of=all as=box size=1
+generate mesh whole of=all
+spawn mesh of=whole solid=no
+graph file=portal_gun at=-0.1,1.0,-0.1 turn=0,20,0
+graph file=portal_gun at=0.1,1.0,0.1 turn=0,200,0

@@ -1,0 +1,29 @@
+# 4, gravity fields: one carries you over the pit as long as its plate's pressed. The other one always comes back, and carries anything
+level lab_4
+value s=99
+place at=0,0,0
+build room from="lab_room wide=9 deep=16 high=4.6 n=0 s=$s pz=0.5 pd=7" at=0,0,0
+field at=-2.6,0,0.5 size=2,2.8,8 push=0,0.1,1.7 signal=1
+field at=2.6,0,0.5 size=2,2.8,8 push=0,0.1,-1.7
+build there_a from="field_ring size=2.4 flow=1" at=-2.6,0,-3.3
+build there_b from="field_ring size=2.4 flow=1" at=-2.6,0,4.3
+build back_a from="field_ring size=2.4 flow=1" at=2.6,0,-3.3
+build back_b from="field_ring size=2.4 flow=1" at=2.6,0,4.3
+switch hold at=-3.2,0,-6.4 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+wire path=-3.92,0.02,-6.4,-4.3,0.02,-6.4,-4.3,0.02,-3.3,-3.8,0.02,-3.3 signal=1
+crate block at=-3.4,0,6.6 size=0.4,0.4,0.4 mass=4 look=crate
+switch goal at=0,0,6.6 size=1.8,0.06,1.8 by=all stays=yes signal=2 look=plate_pad frame=plate_frame
+door at=0,0,8.15 size=1.8,2.4,0.14 signal=2 slide=0.9 power=stays look=gate_leaf
+spawn at=-0.7,0,-7
+spawn at=0.7,0,-7
+way at=0,0,-5.6
+way at=-2.6,0,-4.4
+way at=2.6,0,-5
+way at=-2.6,0,5.4
+way at=2.6,0,5.4
+way at=0,0,5.6
+build light from=ceiling_light at=0,4.6,-5
+build light from=ceiling_light at=0,4.6,0.5
+build light from=ceiling_light at=0,4.6,6
+way at=0,0,-7.2
+way at=0,0,7.5

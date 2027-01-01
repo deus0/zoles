@@ -1,26 +1,49 @@
-# the main hub, after the first seven chambers: both on its plate, and the arch leads back to the office
+# the hub: where it starts and where each chamber leads back to. Three ways on, each open once the one before it's done, a tick over those that are
 level hub
-value iw=1.8 ih=2.4
-place at=0,0,0
-room at=0,0,0 size=14,5.5,12
-build look from="hub_look iw=$iw ih=$ih" at=0,0,0 turn=180
-switch goal at=0,0,0.6 size=1.8,0.06,1.8 by=all stays=yes look=plate_pad frame=plate_frame
-portal back at=0,0,5.93 size=1.2,2,0 turn=180 signal=1
+build room from="lab_room wide=18 deep=13 high=5" at=0,0,0
+build front_a from="lab_wall long=6 high=5 d=0 dw=1.8 dh=2.4" at=-6,0,2.6
+build front_b from="lab_wall long=6 high=5 d=0 dw=1.8 dh=2.4" at=0,0,2.6
+build front_c from="lab_wall long=6 high=5 d=0 dw=1.8 dh=2.4" at=6,0,2.6
+build side_a from="lab_wall long=3.8 high=5" at=-3,0,4.6 turn=90
+build side_b from="lab_wall long=3.8 high=5" at=3,0,4.6 turn=90
+build arch_a from="hub_arch tint=230,160,80" at=-6,0,2.4 turn=180
+build arch_b from="hub_arch tint=90,170,240" at=0,0,2.4 turn=180
+build arch_c from="hub_arch tint=244,120,170" at=6,0,2.4 turn=180
+switch done_a at=-6,-3,0 size=0.1,0.1,0.1 by=told tells="done 1" signal=1
+switch done_b at=0,-3,0 size=0.1,0.1,0.1 by=told tells="done 2" signal=2
+switch done_c at=6,-3,0 size=0.1,0.1,0.1 by=told tells="done 3" signal=3
+build tick_a from=lamp_done at=-6,2.88,2.24 turn=180 signal=1
+build tick_b from=lamp_done at=0,2.88,2.24 turn=180 signal=2
+build tick_c from=lamp_done at=6,2.88,2.24 turn=180 signal=3
+door at=0,0,2.6 size=1.8,2.4,0.14 signal=1 slide=0.9 power=stays look=gate_leaf
+door at=6,0,2.6 size=1.8,2.4,0.14 signal=2 slide=0.9 power=stays look=gate_leaf
+switch office at=-6,0,4.6 size=1.8,0.06,1.8 by=all stays=yes signal=11 look=plate_pad frame=plate_frame tells="go office"
+switch lab at=0,0,4.6 size=1.8,0.06,1.8 by=all stays=yes signal=12 look=plate_pad frame=plate_frame tells="go lab"
+switch cake at=6,0,4.6 size=1.8,0.06,1.8 by=all stays=yes signal=13 look=plate_pad frame=plate_frame tells="go cake"
+build show_a from="mail_box size=0.7 high=0.6 deep=0.7" at=-8.2,0,1.6 turn=20
+build show_b from=turret at=-2.2,0,1.7 turn=180
+build stand from="lab_block wide=0.9 deep=0.9 high=0.8" at=3.8,0,1.6
+build show_c from=cake_birthday at=3.8,0.8,1.6
+build window from=observation_window at=0,2.9,-6.46
+build monitor_a from="wall_monitor wide=1.2" at=-5,2.2,-6.46 turn=180
+build monitor_b from="wall_monitor wide=1.2" at=5,2.2,-6.46 turn=180
+build column_a from=column at=-7.8,0,-5.4
+build column_b from=column at=7.8,0,-5.4
 spawn at=-0.8,0,-3
 spawn at=0.8,0,-3
-way at=0,0,-4.8
+way at=0,0,-3
+way at=-6,0,0.6
 way at=0,0,0.6
-way at=0,0,4.4
-# who watches: a room behind a window, with a desk in it
-room watch at=10,0,1 size=4,3.5,6 portals=none
-doorway at=7.5,1.5,1 size=1.4,1.4,3.2
-build window from=observation_window at=6.96,2.2,1 turn=90
-build desk from="workstation screens=2" at=9.6,0,1 turn=-90
-build monitor from="wall_monitor wide=0.9" at=12,2.2,1 turn=90
-build light from=ceiling_light at=10,3.5,1 turn=90
-# what hangs in it
-build light from=ceiling_light at=0,5.45,-3.867
-build light from=ceiling_light at=0,5.45,0
-build light from=ceiling_light at=0,5.45,3.867
-build monitor from="wall_monitor wide=0.9" at=1.9,1.9,5.96
-build camera from=camera at=2.4,3.9,5.96
+way at=6,0,0.6
+way at=-6,0,4.2
+way at=0,0,4.2
+way at=6,0,4.2
+build light from=ceiling_light at=-5,5,-3
+build light from=ceiling_light at=0,5,-3
+build light from=ceiling_light at=5,5,-3
+build light from=ceiling_light at=-6,5,1
+build light from=ceiling_light at=0,5,1
+build light from=ceiling_light at=6,5,1
+build light from=ceiling_light at=-6,5,4.6
+build light from=ceiling_light at=0,5,4.6
+build light from=ceiling_light at=6,5,4.6

@@ -1,0 +1,12 @@
+# what's lit as a machine works: a lamp on its front and its back
+build machine_glow
+value size=0.9 tint=255,140,40
+material glow_look color=$tint glow=0.7
+box lamp at=0,0.22,$size/2 size=$size*0.6,0.28,0.012
+box lamp_back at=0,0.22,0-$size/2 size=$size*0.6,0.28,0.012
+combine all of=lamp,lamp_back
+apply material of=all material=glow_look
+# as high as hands carry things: 0.7
+transform of=all scale=1,0.778,1
+generate mesh whole of=all
+spawn mesh of=whole solid=no

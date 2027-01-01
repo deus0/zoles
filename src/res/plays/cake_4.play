@@ -1,0 +1,26 @@
+# b sees the picture and stands under it, a mixes it
+b go 4.8 0 1
+a go -3.2 0 -5.1
+a grab yellow
+a go -4.2 0 -1.2
+a put -5.55 0.7 -1.2
+a go -1.6 0 -5.1
+a grab blue
+a go -4.2 0 -1.2
+a put -5.55 0.7 -1.2
+a wait 2.5
+a grab green
+a go -3 0 -1.6
+a put -1.85 0.7 -1.6
+a go -3.6 0 1.2
+a grab sponge
+a go -1.6 0 -0.2
+a put -1.6 0.7 -1.35
+a wait 2.5
+a grab cake
+a go 0 0 0.4
+a put 1.6 0 1.4
+both sync
+a go -0.4 0 5.1
+b go 0.4 0 5.1
+both stay

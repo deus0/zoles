@@ -1,0 +1,24 @@
+# 1, buttons: two of them, too far apart for one robot to get to both in time. Pushed together, the door opens for good
+level office_1
+value s=99
+place at=0,0,0
+build room from="office_room wide=8 deep=11 high=3 n=0 s=$s" at=0,0,0
+build wall from="office_wall long=8 d=0" at=0,0,1.5
+door at=0,0,1.5 size=1.4,2.2,0.12 signal=1 slide=0.7 power=stays look=office_leaf
+button at=-4,1.1,-2 signal=1 seconds=1.5 turn=90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+button at=4,1.1,-2 signal=1 seconds=1.5 turn=-90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=-3.97,1.56,-2,-3.97,2.5,-2,-3.97,2.5,1.38,-0.75,2.5,1.38 signal=1
+wire path=3.97,1.56,-2,3.97,2.5,-2,3.97,2.5,1.38,0.75,2.5,1.38 signal=1
+switch goal at=0,0,3.8 size=1.8,0.06,1.8 by=all stays=yes signal=2 look=plate_pad frame=plate_frame
+door at=0,0,5.65 size=1.8,2.4,0.12 signal=2 slide=0.9 power=stays look=office_leaf
+spawn at=-0.7,0,-4.3
+spawn at=0.7,0,-4.3
+way at=0,0,-3
+way at=0,0,0
+way at=0,0,3.3
+build desk from="office_desk side=-1 mug=230,200,90" at=2.7,0,-4.2
+build desk from="office_desk screens=2" at=-2.7,0,-4.2
+build light from=ceiling_light at=0,3,-3
+build light from=ceiling_light at=0,3,0.2
+build light from=ceiling_light at=0,3,3.6
+way at=0,0,5

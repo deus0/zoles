@@ -1,0 +1,27 @@
+# 3, two turrets: each has a lane, and a plate that shuts it off. One of them's here, the other's past them
+level lab_3
+value s=99
+place at=0,0,0
+build room from="lab_room wide=9 deep=17 high=4 n=0 s=$s" at=0,0,0
+build split from="lab_wall long=7.6 high=4 thick=0.3" at=0,0,0.2 turn=90
+turret at=-1,0,3.4 turn=180 reach=8 wide=40 signal=1 look=turret
+turret at=1,0,3.4 turn=180 reach=8 wide=40 signal=2 look=turret
+switch first at=3.4,0,-6.6 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+switch second at=-3.2,0,6 size=1.2,0.06,1.2 signal=2 look=plate_pad frame=plate_frame
+wire path=2.68,0.02,-6.6,-1,0.02,-6.6,-1,0.02,3.1 signal=1
+wire path=-2.48,0.02,6,1,0.02,6,1,0.02,3.7 signal=2
+switch goal at=0,0,6.6 size=1.8,0.06,1.8 by=all stays=yes signal=3 look=plate_pad frame=plate_frame
+door at=0,0,8.65 size=1.8,2.4,0.14 signal=3 slide=0.9 power=stays look=gate_leaf
+spawn at=-0.7,0,-7.6
+spawn at=0.7,0,-7.6
+way at=0,0,-6
+way at=-3.4,0,-4.6
+way at=-3.4,0,4.6
+way at=3.4,0,-4.6
+way at=3.4,0,4.6
+build light from=ceiling_light at=0,4,-6
+build light from=ceiling_light at=-2.4,4,0
+build light from=ceiling_light at=2.4,4,0
+build light from=ceiling_light at=0,4,6
+way at=0,0,-7.7
+way at=0,0,8

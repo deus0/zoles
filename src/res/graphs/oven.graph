@@ -1,0 +1,28 @@
+# an oven: a glass door, its heat seen in it. What goes in is put on its top, and what it makes is there after
+build oven
+value size=0.9
+texture steel_skin from=steel
+texture enamel_skin from=enamel
+material body_look texture=enamel_skin color=150,40,44 rough=0.25
+material steel_look texture=steel_skin color=226,230,234 metal=0.9 rough=0.3
+material dark_look color=40,42,48
+material mark_look color=255,140,40
+box body at=0,0.08,0 size=$size-0.04,0.72,$size-0.04 bevel=0.03
+apply material of=body material=body_look
+box foot at=0,0,0 size=$size-0.12,0.08,$size-0.12
+apply material of=foot material=dark_look
+box lid at=0,0.8,0 size=$size,0.1,$size bevel=0.015
+box handle at=0,0.68,$size/2+0.02 size=$size*0.7,0.04,0.04 bevel=0.01
+combine steels of=lid,handle
+apply material of=steels material=steel_look
+box door at=0,0.16,$size/2-0.02 size=$size*0.74,0.42,0.03 bevel=0.01
+ring hob points=$size*0.3,0.9,$size*0.34,0.9,$size*0.34,0.91,$size*0.3,0.91 sides=24
+combine darks of=foot,door,hob
+apply material of=darks material=dark_look
+combine all of=body,steels,darks
+uv mapping of=all as=box size=0.6
+recalculate normals of=all angle=35
+# as high as hands carry things: 0.7
+transform of=all scale=1,0.778,1
+generate mesh whole of=all
+spawn mesh of=whole solid=no

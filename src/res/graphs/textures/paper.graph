@@ -1,0 +1,8 @@
+# thick paper, folded and filled: soft creases, a fine tooth, a dusting. Light, its colour its material's
+texture paper size=128 tile=1
+fill color=236,235,232
+clouds color=255,255,255 count=3 amount=0.5 cover=0.5
+clouds color=196,194,190 count=3 stretch=3 amount=0.3 cover=0.4
+clouds color=206,204,200 count=44 amount=0.3 cover=0.5 soft=0.5
+scratches color=186,182,176 count=9 length=60 width=1.2 fan=70 amount=0.35
+scratches color=255,255,255 count=9 length=60 width=1.2 fan=70 amount=0.6

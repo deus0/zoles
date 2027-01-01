@@ -1,0 +1,12 @@
+# what takes a portal: white tiles on a wall, facing north by its turn. Its back is on the wall. flat=1: lying on a floor
+build lab_panel
+value wide=1.6 high=2.4 flat=0
+texture tiles from=panel
+material white texture=tiles brightness=1.25
+material rim_look color=metal:92,98,110
+box sheet at=0,0,0.05 size=$wide,$high,0.1 if=less($flat,1)
+box sheet at=0,0,0 size=$wide,0.06,$high if=$flat
+uv mapping of=sheet as=box size=1
+apply material of=sheet material=white
+generate mesh whole of=sheet
+spawn mesh of=whole

@@ -1,0 +1,11 @@
+# corrugated card: its flutes faint under a brown skin, flecks of what it was before, a rubbed edge. Light, its colour its material's
+texture card size=128 tile=1
+fill color=226,224,220
+each i=0,15
+box flute color=216,213,208 position=0,$i*8 size=128,2
+next
+clouds color=255,255,255 count=3 stretch=3 amount=0.35 cover=0.5
+clouds color=176,170,160 count=3 stretch=2 amount=0.3 cover=0.45
+scratches color=150,142,130 count=60 length=4 width=0.8 amount=0.45
+scratches color=255,255,255 count=40 length=5 width=0.7 amount=0.5
+scratches color=160,152,142 count=5 length=50 width=0.8 fan=20 amount=0.35

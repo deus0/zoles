@@ -1,0 +1,16 @@
+# what a gravity field comes out of: a ring on the floor, lit. flow=1: standing, out to the north
+build field_ring
+value size=2 flow=0
+texture ring_skin from=brushed
+material dark_look texture=ring_skin color=metal:70,76,88 metal=0.9 rough=0.35
+material light_look color=counter:90,190,255 glow=0.5
+ring rim points=$size*0.42,0,$size*0.5,0,$size*0.5,0.07,$size*0.42,0.07 sides=32
+ring glow points=$size*0.39,0,$size*0.42,0,$size*0.42,0.05,$size*0.39,0.05 sides=32
+recalculate normals of=rim angle=40
+apply material of=rim material=dark_look
+apply material of=glow material=light_look
+combine all of=rim,glow
+transform of=all turn=90,0,0 if=$flow
+transform of=all at=0,$size/2,0 if=$flow
+generate mesh whole of=all
+spawn mesh of=whole solid=no

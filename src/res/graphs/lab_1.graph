@@ -1,0 +1,27 @@
+# 1, the shutter: a pit too wide to jump, and the panel over it is shut off but for who holds its plate. The one who gets across can open it for good
+level lab_1
+value s=99
+place at=0,0,0
+build room from="lab_room wide=9 deep=15 high=4.6 n=2 s=$s pz=0 pd=5" at=0,0,0
+build here from=lab_panel at=-4.5,0,-5 turn=90 portals=yes
+build there from=lab_panel at=-2.2,0,7.5 turn=180 portals=yes
+door at=-2.2,0,7.3 size=1.7,2.5,0.1 rise=2.1 seconds=0.6 signal=1 power=any look=shutter
+switch hold at=3,0,-4.6 size=1.2,0.06,1.2 signal=1 look=plate_pad frame=plate_frame
+button at=-4.5,1.1,4.2 signal=1 seconds=0 turn=90 size=0.42,0.42,0.12 look=wall_button frame=wall_button_box
+wire path=3.72,0.02,-4.6,4.47,0.02,-4.6,4.47,3.6,-4.6,4.47,3.6,7.47,0,3.6,7.47,-1.2,3.6,7.47 signal=1
+wire path=-4.47,1.56,4.2,-4.47,3.6,4.2,-4.47,3.6,7.47,-3.2,3.6,7.47 signal=1
+switch goal at=2,0,5.4 size=1.8,0.06,1.8 by=all stays=yes signal=2 look=plate_pad frame=plate_frame
+door at=2,0,7.65 size=1.8,2.4,0.14 signal=2 slide=0.9 power=stays look=gate_leaf
+spawn at=-0.7,0,-6.6
+spawn at=0.7,0,-6.6
+way at=0,0,-5
+way at=-3.4,0,-5
+way at=3,0,-3.6
+way at=-2.2,0,6
+way at=0.3,0,5
+way at=2,0,4
+build light from=ceiling_light at=0,4.6,-5
+build light from=ceiling_light at=0,4.6,0
+build light from=ceiling_light at=0,4.6,5
+build camera from=camera at=4,3.8,7.5
+way at=2,0,7

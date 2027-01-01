@@ -1,0 +1,7 @@
+# the whole game: each chamber from the hub and back to it
+part hub_office 0 0 0
+part office 0 0 0
+part hub_lab 0 0 0
+part lab 0 0 0
+part hub_cake 0 0 0
+part cake 0 0 0

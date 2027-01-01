@@ -1,0 +1,6 @@
+# icing spread with a knife: long soft ridges, a light on each. Light, its colour its material's
+texture icing size=128 tile=1
+fill color=240,240,240
+clouds color=255,255,255 count=5 stretch=5 amount=0.8 cover=0.45 soft=0.4
+clouds color=198,196,202 count=5 stretch=6 amount=0.45 cover=0.4 soft=0.4
+clouds color=255,255,255 count=2 amount=0.3 cover=0.5

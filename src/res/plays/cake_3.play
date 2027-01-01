@@ -1,0 +1,37 @@
+# b over to the other side, an egg cracked for them there, then its yolk brought over and back again for the bowl
+b go -2 0 -3.6
+b shoot 0 -5.9 1.02 5
+b shoot 1 -5.9 1.02 -4
+b go -4.6 0 5
+b go 5 0 4
+a go 3.6 0 -6.4
+a grab egg
+a go 3.6 0 -4
+a put 4.55 0.7 -4
+both sync
+a wait 2.5
+a grab yolk
+both sync
+a go -4.6 0 -4
+a go -2.2 0 5.6
+a go -3.4 0 6
+a put -3.4 0.7 6.95
+b go -1.6 0 6.2
+b grab flour
+b go -1.6 0 5.8
+both sync
+a go -4.6 0 -4
+a go 0.6 0 -4
+b go -3.4 0 5.9
+b put -3.4 0.7 6.95
+both sync
+b wait 2.5
+b grab batter
+b put 0.6 0 7.4
+both sync
+a go -4.6 0 -4
+a go 0.4 0 5
+a go 2.6 0 7.3
+b go 0.4 0 5
+b go 3.4 0 7.3
+both stay

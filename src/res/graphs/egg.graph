@@ -1,0 +1,16 @@
+# an egg as large as a head, in a stand that keeps it from rolling
+build egg
+value size=0.32 high=0.36 deep=0.32
+texture shell_skin from=eggshell
+texture cup_skin from=enamel
+material egg_look texture=shell_skin color=250,236,214 brightness=1.1 rough=0.6
+material cup_look texture=cup_skin color=196,90,110 rough=0.25
+ball shell at=0,$high*0.1,0 size=$size*0.78,$high*0.9,$size*0.78 sides=20
+apply material of=shell material=egg_look
+revolve cup points=0,0,$size*0.42,0,$size*0.44,$high*0.1,$size*0.36,$high*0.32,$size*0.3,$high*0.3,0,$high*0.08 sides=20
+apply material of=cup material=cup_look
+combine all of=shell,cup
+uv mapping of=all as=box size=0.4
+recalculate normals of=all angle=40
+generate mesh whole of=all
+spawn mesh of=whole solid=no

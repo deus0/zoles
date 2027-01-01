@@ -1,0 +1,20 @@
+# a parcel with blue tape
+build mail_blue
+value size=0.45 high=0.4 deep=0.45 tape=52,104,214 card=196,152,100
+texture paper from=card
+texture tape from=plastic
+material card_look texture=paper color=$card
+material tape_look texture=tape color=$tape rough=0.35
+material label_look color=244,242,236
+box body at=0,0,0 size=$size,$high,$deep bevel=0.01
+apply material of=body material=card_look
+box band at=0,-0.002,0 size=$size*0.18,$high+0.006,$deep+0.006
+box band_over at=0,$high*0.4,0 size=$size+0.006,$high*0.16,$deep+0.006
+combine bands of=band,band_over
+apply material of=bands material=tape_look
+box label at=$size*0.28,$high*0.62,0 size=$size*0.3,$high*0.25,$deep+0.01
+apply material of=label material=label_look
+combine all of=body,bands,label
+uv mapping of=all as=box size=0.5
+generate mesh whole of=all
+spawn mesh of=whole solid=no

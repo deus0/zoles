@@ -1,0 +1,4 @@
+# a room of the laboratory: concrete all round ([chamber_room])
+build lab_room
+value wide=7 deep=9 high=3 n=99 s=99 e=99 w=99 dw=1.8 dh=2.4 pz=0 pd=0
+graph file=chamber_room wide=$wide deep=$deep high=$high n=$n s=$s e=$e w=$w dw=$dw dh=$dh pz=$pz pd=$pd walls=concrete wall=stone:214,216,222 low=metal:92,98,110 floors=concrete floor=stone:160,164,174 tops=concrete top=stone:150,154,166 floor_tile=2 top_tile=2

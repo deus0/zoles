@@ -1,0 +1,27 @@
+# a turret, looking north: an egg of a shell on three legs, its eye lit
+build turret
+texture painted_skin from=enamel
+material shell_look texture=painted_skin color=236,238,240 rough=0.2
+material dark_look color=40,44,52
+material eye_look color=255,60,50 glow=0.5
+ball body at=0,0.36,0 size=0.36,0.74,0.34 sides=20
+apply material of=body material=shell_look
+box seam at=0,0.37,0 size=0.02,0.72,0.345
+ball band at=0,0.56,0.02 size=0.33,0.26,0.345 sides=20
+combine seams of=seam,band
+apply material of=seams material=dark_look
+cylinder eye at=0,0,0 size=0.1,0.04,0.1 sides=16
+transform of=eye turn=90,0,0
+transform of=eye at=0,0.69,0.17
+apply material of=eye material=eye_look
+tube leg points=0,0.5,0.08,0,0.3,0.24,0,0,0.3 thick=0.05 sides=8
+repeat of=leg count=3 turn=0,120,0
+apply material of=leg material=dark_look
+box wing at=0.2,0.5,0.02 size=0.07,0.3,0.14 bevel=0.02
+mirror of=wing axis=x
+apply material of=wing material=shell_look
+combine all of=body,seams,eye,leg,wing
+uv mapping of=all as=box size=0.5
+recalculate normals of=all angle=40
+generate mesh whole of=all
+spawn mesh of=whole solid=no

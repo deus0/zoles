@@ -1,0 +1,17 @@
+# b shoots past the shutter a holds up, goes across, and opens it for a
+a go 3 0 -4.6
+a until on -2.2 1 7.3
+b until on -2.2 1 7.3
+b go -1.8 0 -4
+b shoot 0 -2.2 1.1 7.4
+b shoot 1 -4.4 1.1 -5
+b go -2.2 0 6
+b push -4.5 1.1 4.2
+both sync
+a go -1.8 0 -4
+a shoot 0 -2.2 1.1 7.4
+a shoot 1 -4.4 1.1 -5
+a go -2.2 0 6
+a go 1.5 0 5.4
+b go 2.5 0 5.4
+both stay

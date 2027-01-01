@@ -1,0 +1,25 @@
+# a has the buttons, b walks
+a go 4.3 0 0
+b go -3.4 0 -5
+both sync
+a push 5 1.1 0
+b until on -3.4 1 -4
+b go -3.4 0 -2.4
+a go 4.3 0 2.6
+both sync
+a push 5 1.1 2.6
+b until on -3.4 1 -1
+b go -3.4 0 0.6
+a go 4.3 0 -2.6
+both sync
+a push 5 1.1 -2.6
+b until on -3.4 1 2
+b go -3.4 0 3.2
+both sync
+a go 2.6 0 3.2
+a until on 2.6 1 4.4
+a go 2.6 0 5.6
+a go 0.5 0 6
+b go -3.4 0 5.6
+b go -0.5 0 6
+both stay

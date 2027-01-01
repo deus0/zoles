@@ -1,0 +1,22 @@
+# a long table laid for a party, a cake as tall as a robot on it
+build party_table
+texture cloth_skin from=cloth
+texture plate_skin from=enamel
+material cloth_look texture=cloth_skin color=250,246,240
+material ribbon_look color=250,140,170
+material plate_look texture=plate_skin color=250,214,110 metal=0.8 rough=0.25
+box top at=0,0.1,0 size=3.6,0.75,1.5 bevel=0.04
+apply material of=top material=cloth_look
+box ribbon at=0,0.5,0 size=3.64,0.1,1.54
+apply material of=ribbon material=ribbon_look
+cylinder plate at=-1.4,0.85,0.45 size=0.3,0.02,0.3 sides=20
+repeat of=plate count=2 at=0,0,-0.9
+combine plates of=plate
+repeat of=plates count=2 at=2.8,0,0
+apply material of=plates material=plate_look
+combine all of=top,ribbon,plates
+uv mapping of=all as=box size=1
+generate mesh whole of=all
+spawn mesh of=whole
+graph file=iced_cake size=1.2 high=0.7 icing=250,150,180 at=0,0.85,0
+graph file=iced_cake size=0.8 high=0.6 icing=255,246,232 candle=1 at=0,1.52,0

@@ -1,0 +1,18 @@
+# a warning's stripes, painted and driven over: one light, its colour its material's, one dark
+texture hazard size=128 tile=1
+fill color=238,238,236
+joint a at=-96,-64
+joint a_end at=224,256
+joint b at=-96,0
+joint b_end at=224,320
+joint c at=-96,-128
+joint c_end at=224,192
+joint d at=-96,-192
+joint d_end at=224,128
+curve stripe_a color=44,44,48 through=a,a_end width=22,22
+curve stripe_b color=44,44,48 through=b,b_end width=22,22
+curve stripe_c color=44,44,48 through=c,c_end width=22,22
+curve stripe_d color=44,44,48 through=d,d_end width=22,22
+clouds color=140,138,134 count=3 amount=0.25 cover=0.5
+clouds color=150,148,144 count=22 amount=0.6 cover=0.08 soft=0.1
+scratches color=170,168,164 count=30 length=22 width=0.7 fan=30 amount=0.5

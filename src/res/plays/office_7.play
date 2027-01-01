@@ -1,0 +1,30 @@
+# the store held open, its parcel on the lift's plate, one up and one down for the last two buttons
+a go -4.4 0 -5
+a until on 4.5 1 1
+b until on 4.5 1 1
+b go 4.5 0 2.4
+b grab parcel
+b go 4.5 0 -0.4
+both sync
+b put 0 0 -1
+b go 5.3 0 -2.4
+a go -4.3 0 -1
+a until off -4.3 0 0.75
+a walk -4.3 0.75
+a until on -4.3 2.7 0.75
+a walk -4.3 2.6
+a go -5.3 2.7 3.8
+both sync
+a push -6 3.8 3.8
+b push 6 1.1 -2.4
+a walk -1.6 3.8
+both until on 0 1 6.65
+both go 0 0 5.4
+both sync
+a go -1.4 0 8.6
+b go 1.4 0 8.6
+b go 0.5 0 9
+b go 1.4 0 10.4
+a go -0.5 0 12
+b go 0.5 0 12
+both stay

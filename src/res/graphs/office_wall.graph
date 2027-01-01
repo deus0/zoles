@@ -1,0 +1,4 @@
+# a wall in the office ([chamber_wall])
+build office_wall
+value long=7 high=3 thick=0.2 d=99 dw=1.4 dh=2.2 h=99 hw=1.6 hh=1 hy=1 bars=0
+graph file=chamber_wall long=$long high=$high thick=$thick d=$d dw=$dw dh=$dh h=$h hw=$hw hh=$hh hy=$hy bars=$bars

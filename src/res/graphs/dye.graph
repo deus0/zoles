@@ -1,0 +1,17 @@
+# a jar of food colouring
+build dye
+value size=0.24 high=0.32 deep=0.24 tint=220,50,46
+texture glass_skin from=plastic
+material glass_look texture=glass_skin color=$tint glow=0.08 rough=0.12
+material lid_look texture=glass_skin color=236,236,232 rough=0.4
+revolve jar points=0,0,$size*0.44,0,$size*0.48,$high*0.1,$size*0.48,$high*0.62,$size*0.3,$high*0.78,$size*0.3,$high*0.82,0,$high*0.82 sides=20
+apply material of=jar material=glass_look
+cylinder lid at=0,$high*0.8,0 size=$size*0.72,$high*0.2,$size*0.72 sides=20
+box label at=0,$high*0.18,0 size=$size*0.5,$high*0.3,$size*0.99
+combine lids of=lid,label
+apply material of=lids material=lid_look
+combine all of=jar,lids
+uv mapping of=all as=box size=0.5
+recalculate normals of=all angle=40
+generate mesh whole of=all
+spawn mesh of=whole solid=no

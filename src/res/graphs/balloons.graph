@@ -1,0 +1,24 @@
+# a bunch of balloons on strings
+build balloons
+texture rubber_skin from=plastic
+material red texture=rubber_skin color=236,70,80 brightness=1.1 rough=0.15
+material yellow texture=rubber_skin color=250,206,70 brightness=1.1 rough=0.15
+material blue texture=rubber_skin color=80,150,236 brightness=1.1 rough=0.15
+material string color=230,230,226
+revolve shape points=0,0,0.05,0.03,0.2,0.2,0.24,0.38,0.18,0.54,0,0.6 sides=20
+recalculate normals of=shape angle=80
+transform a of=shape at=0,2.2,0
+transform b of=shape at=0.42,1.9,0.2
+transform c of=shape at=-0.3,1.75,0.35
+apply material of=a material=red
+apply material of=b material=yellow
+apply material of=c material=blue
+tube line_a points=0,0,0,0,2.2,0 thick=0.012 sides=5
+tube line_b points=0,0,0,0.42,1.9,0.2 thick=0.012 sides=5
+tube line_c points=0,0,0,-0.3,1.75,0.35 thick=0.012 sides=5
+cylinder weight at=0,0,0 size=0.2,0.1,0.2 sides=12
+combine lines of=line_a,line_b,line_c,weight
+apply material of=lines material=string
+combine all of=a,b,c,lines
+generate mesh whole of=all
+spawn mesh of=whole solid=no
