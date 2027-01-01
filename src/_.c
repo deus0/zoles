@@ -3,6 +3,7 @@
 //  make run
 #include "set/_.c"
 #include "com/_.c"
+#include "set/colors.c"
 #include "ins/_.c"
 #include "eve/_.c"
 #include "sys/_.c"
@@ -55,6 +56,7 @@ void import_zoxgame(ecs* world) {
     main_menu_alignment = zox_alignment_left;
     main_menu_anchor = (float2) { 0.06f, 0.5f };
     zox_components_zoles(world);
+    zoles_color_roles(world);
     spawn_actions_zoles(world);
     zox_systems_zoles(world);
     zox_events_zoles(world);

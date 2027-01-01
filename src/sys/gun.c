@@ -12,7 +12,7 @@ void robot_gun_system(iter* it) {
         if (!zox_valid(hand)) {
             continue;
         }
-        spawn_robot_gun(world, hand, band->value);
+        spawn_robot_gun(world, hand, band->value, zox_getv(e, Seed));
         zox_remove(e, GunBand);
     }
     zox_sys_on_end();

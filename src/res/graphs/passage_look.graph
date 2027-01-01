@@ -2,11 +2,11 @@
 #  thin, and not solid: what is walked on and shot at is its level's
 build passage_look
 texture concrete from=concrete seed=6
-material raw texture=concrete brightness=1.1 color=255,255,255
-material dark texture=concrete color=150,154,166
-material ground texture=concrete color=176,180,190
-material trim color=90,96,108
-material strip color=255,214,150 glow=0.9
+material raw texture=concrete brightness=1.1 color=stone:255,255,255
+material dark texture=concrete color=stone:150,154,166
+material ground texture=concrete color=stone:176,180,190
+material trim color=secondary:90,96,108
+material strip color=lamp:255,214,150 glow=0.35
 
 box part_0 at=-1.23,0,0 size=0.04,3,3
 box part_1 at=1.23,0,0 size=0.04,3,3

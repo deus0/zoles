@@ -8,10 +8,10 @@ material ceiling color=240,238,228 brightness=1.3
 material line color=150,148,140
 material wood color=150,94,52 brightness=1.2
 material dark color=66,58,50
-material lamp color=255,248,224 glow=0.3
+material lamp color=lamp:255,248,224 glow=0.3
 material day color=255,244,214 glow=0.25
 material slat color=232,226,208
-material green color=60,220,110 glow=0.25
+material green color=signal:60,220,110 glow=0.25
 material cabinet_look color=150,152,146
 material leaf_look color=70,120,58
 material water color=150,200,230

@@ -50,6 +50,8 @@ Changed on 2026-12-31 and not checked since:
   materials, baked light). The robots, the crates and the portal gun to start with ([plan](../zox/doc/plans/poly_models.md))
 
 - [x] Gates between the chambers, by graphs (`gate_leaf`, `gate_frame`): two halves that part into the walls, their seam leaning through an eye
+- [x] Gates made to fit their doorway, doorways of many sizes, and every realm in colours of its own
+- [ ] The two robots always told apart by more than their colour: by seed they can come out close in shape
 - [ ] Their eye lit by whether they're open, and other shapes of them (`ref/doors`: a round one, one of six sides with a glowing rim)
 - [x] A portal gun in each robot's right hand (`portal_gun`, `src/ins/gun.c`), a ring on it its robot's colour
 - [ ] Its light the colour of the portal it shot last, and a kick as it shoots

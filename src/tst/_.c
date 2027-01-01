@@ -17,24 +17,37 @@ void zox_tst_zoles_boot_check(ecs* world) {
     zox_tst_check(errors == 0, "[%u] errors logged", errors);
 }
 
-// tst: zoles_level, all the chambers built with no errors, and no two builds' faces on each other, which flicker
+// tst: zoles_level, all the chambers built with no errors, and no two builds' faces on each other, which flicker: as designed, then as two realms have them
 //  - run: bash bsh/tst.sh zoles_level --game zoles
 static entity zox_tst_zoles_level;
+static const char* const zox_tst_zoles_levels[] = { "%s", "%s seed=7", "%s seed=42" };
+static byte zox_tst_zoles_level_at;
+
+static void zox_tst_zoles_level_flickers(ecs* world) {
+    const int flickers = builder_overlaps_there(world, zoles_level, 0.01f);
+    zox_tst_check(!flickers, "[%i] faces of level [%i] are on others", flickers, zox_tst_zoles_level_at);
+}
 
 byte zox_tst_zoles_level_ready(ecs* world) {
     if (!zox_tst_zoles_level) {
-        zox_tst_zoles_level = spawn_level(world, 0, zoles_level, 1);
+        char name[64];
+        snprintf(name, sizeof(name), zox_tst_zoles_levels[zox_tst_zoles_level_at], zoles_level);
+        zox_tst_zoles_level = spawn_level(world, 0, name, 1);
     }
     zox_tst_waiting = "the level";
-    return zox_has(zox_tst_zoles_level, LevelBuilt);
+    if (!zox_has(zox_tst_zoles_level, LevelBuilt)) {
+        return 0;
+    }
+    zox_tst_zoles_level_flickers(world);
+    zox_delete(zox_tst_zoles_level);
+    zox_tst_zoles_level = 0;
+    return ++zox_tst_zoles_level_at == sizeof(zox_tst_zoles_levels) / sizeof(*zox_tst_zoles_levels);
 }
 
 void zox_tst_zoles_level_check(ecs* world) {
     const uint errors = zox_log_errors_count - zox_tst_errors_start;
     zox_tst_check(errors == 0, "[%u] errors logged", errors);
-    const int flickers = builder_overlaps_there(world, zoles_level, 0.01f);
-    zox_tst_check(!flickers, "[%i] faces of it are on others", flickers);
-    zox_delete(zox_tst_zoles_level);
+    (void) world;
 }
 
 void zox_tsts_zoles() {

@@ -9,9 +9,9 @@ spawn at=0.6,0,-4.4
 way at=0,0,-4.4
 way at=0,0,0
 way at=0,0,4.8
-build desk from="office_desk seed=2 mug=70,110,160" at=-3.9,0,-2.6
+build desk from="office_desk mug=70,110,160" at=-3.9,0,-2.6
 build desk from="office_desk side=-1 cake=1" at=3.9,0,-2.6
-build desk from="office_desk screens=2 seed=5" at=-3.9,0,0.8
-build desk from="office_desk side=-1 seed=7 mug=230,200,90" at=3.9,0,0.8
-build desk from="office_desk screens=2 seed=3 away=0.8" at=-3.9,0,4.2
-build desk from="office_desk side=-1 seed=8 mug=90,150,90" at=3.9,0,4.2
+build desk from="office_desk screens=2" at=-3.9,0,0.8
+build desk from="office_desk side=-1 mug=230,200,90" at=3.9,0,0.8
+build desk from="office_desk screens=2 away=0.8" at=-3.9,0,4.2
+build desk from="office_desk side=-1 mug=90,150,90" at=3.9,0,4.2

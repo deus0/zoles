@@ -9,7 +9,11 @@ Modern sci-fi, a little more real than Portal and a little less cute, still a li
 
 - **It has to work.** What moves shows what moves it: a piston, a rail, a hinge, a motor. What has power shows where it comes in. What's heavy stands on something
 - **Big, middle, small**: one clear shape from across the room, panels and seams close by, bolts and wear at arm's length
-- **Light means something**: orange waits, blue is on, green is done, red is closed. Nothing glows only to look good
+- **Light means something**: a realm has two lights, across the colour wheel from each other. One is on (`signal`), the other waits (`counter`). A plate's says who
+  presses it. Nothing glows only to look good
+- **No colour is ours**: each new realm has its own, portals, gates and robots too (`src/set/colors.c`). What stays is the contrast: lights bright and vivid, shells
+  pale, concrete grey with a tint
+- **No two games alike**: gates, doorways, robots, guns, desks and lamps are by the realm's seed. Within a chamber what's the same thing looks the same
 - **Few materials**: pale shell, dark metal, rubber where it's touched or bent, one colour of the thing itself
 - **Textures**: paint with chips and scuffs, brushed steel, rubber, wood, cloth (`zox/res/graphs/textures`). Pale ones, coloured by what they're on
 - Edges are beveled, nothing real has a sharp one
@@ -18,8 +22,8 @@ Modern sci-fi, a little more real than Portal and a little less cute, still a li
 
 | # | Model | For | File | State |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Pressure plate | the core of a puzzle | `pressure_plate` | made, in use: its colour says who presses it |
-| 2 | Chamber door | its answer | `gate_leaf`, `gate_frame` | made, in use |
+| 1 | Pressure plate | the core of a puzzle | `pressure_plate` | made, in use: its light says who presses it |
+| 2 | Chamber door | its answer | `gate_leaf`, `gate_frame` | made, in use: they fit any doorway, 1.6 to 2 wide and 2.2 to 2.6 high here |
 | 3 | Ceiling light | every chamber | `ceiling_light` | made, in use: gap, lift, the hub |
 | 4 | Lift platform | the lift puzzle | `lift_platform`, `lift_frame` | made, in use |
 | 5 | Observation camera | someone watches | `camera` | made, in use: every chamber |
@@ -44,7 +48,7 @@ What a robot is, so that it makes sense:
 - **Pistons** on the shin and forearm, where legs push and hands hold. Cables loop at the neck and waist, long enough for the furthest they turn
 - **Weight low**: a battery in the back, wide feet with rubber soles, a waist narrower than the chest
 - **A head to read**: a dark visor with one or two eyes behind it, an antenna or an ear that leans. That is what keeps it cute
-- **Two of them**: the same frame, another shell. One rounder with one eye, one narrower with two, orange and blue
+- **Two of them**: the same frame, another shell. One rounder with one eye, one narrower with two, in the realm's two lights
 
 ## Props
 

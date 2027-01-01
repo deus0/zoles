@@ -1,12 +1,13 @@
 # the second chamber's concrete
 #  thin, and not solid: what is walked on and shot at is its level's
 build weight_look
+value iw=1.8 ih=2.4 ow=1.8 oh=2.4
 texture concrete from=concrete seed=5
-material raw texture=concrete brightness=1.1 color=255,255,255
-material dark texture=concrete color=150,154,166
-material ground texture=concrete color=176,180,190
-material trim color=224,132,52
-material strip color=255,214,150 glow=0.9
+material raw texture=concrete brightness=1.1 color=stone:255,255,255
+material dark texture=concrete color=stone:150,154,166
+material ground texture=concrete color=stone:176,180,190
+material trim color=secondary:224,132,52
+material strip color=lamp:255,214,150 glow=0.35
 
 box part_0 at=-4.98,0,0 size=0.04,7,12
 box part_1 at=4.98,0,0 size=0.04,7,12
@@ -14,8 +15,8 @@ box part_2 at=0,0,-5.98 size=9.92,7,0.04
 box part_3 at=0,0,5.98 size=9.92,7,0.04
 box part_4 at=0.985,0,4 size=0.03,2.5,4
 box part_5 at=2.985,0,1.985 size=4.03,2.5,0.03
-cut of=part_2 at=-1.5,0,-6 size=1.8,2.4,1
-cut of=part_3 at=-2.5,0,6 size=1.8,2.4,1
+cut of=part_2 at=-1.5,0,-6 size=$iw,$ih,1
+cut of=part_3 at=-2.5,0,6 size=$ow,$oh,1
 combine raws of=part_0,part_1,part_2,part_3,part_4,part_5
 uv mapping of=raws as=box size=2
 apply material of=raws material=raw
@@ -51,12 +52,12 @@ combine darks of=part_0,part_1,part_2,part_3,part_4,part_5,part_6,part_7,part_8,
 uv mapping of=darks as=box size=2
 apply material of=darks material=dark
 
-box part_0 at=-2.47,0,-5.93 size=0.14,2.54,0.14
-box part_1 at=-0.53,0,-5.93 size=0.14,2.54,0.14
-box part_2 at=-1.5,2.4,-5.93 size=1.8,0.14,0.14
-box part_3 at=-3.47,0,5.93 size=0.14,2.54,0.14
-box part_4 at=-1.53,0,5.93 size=0.14,2.54,0.14
-box part_5 at=-2.5,2.4,5.93 size=1.8,0.14,0.14
+box part_0 at=-1.5-$iw/2-0.07,0,-5.93 size=0.14,$ih+0.14,0.14
+box part_1 at=-1.5+$iw/2+0.07,0,-5.93 size=0.14,$ih+0.14,0.14
+box part_2 at=-1.5,$ih,-5.93 size=$iw,0.14,0.14
+box part_3 at=-2.5-$ow/2-0.07,0,5.93 size=0.14,$oh+0.14,0.14
+box part_4 at=-2.5+$ow/2+0.07,0,5.93 size=0.14,$oh+0.14,0.14
+box part_5 at=-2.5,$oh,5.93 size=$ow,0.14,0.14
 combine trims of=part_0,part_1,part_2,part_3,part_4,part_5
 apply material of=trims material=trim
 

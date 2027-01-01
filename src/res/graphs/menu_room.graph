@@ -8,9 +8,9 @@ material white color=236,206,140
 material trim color=52,44,38
 material stripe color=206,104,44
 material screen color=20,22,24
-material letters color=236,150,50 glow=0.2
-material lamp color=255,206,96 glow=0.25
-material glass color=60,200,170 glow=0.2
+material letters color=counter:236,150,50 glow=0.2
+material lamp color=lamp:255,206,96 glow=0.25
+material glass color=signal:60,200,170 glow=0.2
 
 box back at=0,0,0.55 size=5,3,0.1
 box side at=-1.3,0,-0.75 size=0.1,3,2.6

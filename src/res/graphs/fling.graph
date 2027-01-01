@@ -1,8 +1,9 @@
 # 4: a pit too wide to jump. Fallen into a portal down there, one comes flying out of the wall over it. The plate across raises a bridge
 level fling
+value iw=1.8 ih=2.4 ow=1.8 oh=2.4
 place at=0,0,0
 room at=0,-3.5,0 size=14,10.5,20
-build look from=fling_look at=0,0,0
+build look from="fling_look iw=$iw ih=$ih ow=$ow oh=$oh" at=0,0,0
 build panels from=fling_panels at=0,0,0 portals=yes
 box start at=0,-3.5,-7.5 size=14,3.5,5
 box across at=0,-3.5,5 size=14,3.5,10
@@ -13,7 +14,7 @@ box hanging at=4.9,2.4,-5.15 size=4,4.6,0.22
 door bridge at=-6.35,-3.49,-1.75 size=1.2,0.2,3.5 signal=1 rise=3.29 seconds=2.5
 switch across at=4.5,0,4 size=1.8,0.06,1.8 signal=1 stays=yes look=plate_pad frame=plate_frame
 switch goal at=0,0,7.6 size=1.8,0.06,1.8 signal=2 by=all stays=yes look=plate_pad frame=plate_frame
-door at=0,0,10.25 size=1.8,2.4,0.3 signal=2 seconds=1.1 slide=1.15 look=gate_leaf
+door at=0,0,10.25 size=$ow,$oh,0.3 signal=2 seconds=1.1 slide=$ow/2+0.25 look=gate_leaf
 spawn at=-0.8,0,-8
 spawn at=0.8,0,-8
 way at=0,0,-8
@@ -25,5 +26,5 @@ way at=0,0,7.6
 way pit at=2.6,-3.5,-4.2
 way pit at=0,-3.5,-1.5
 # a screen beside the way out, a camera
-build monitor from="wall_monitor seed=4" at=2,1.9,9.96
+build monitor from="wall_monitor wide=0.9" at=2,1.9,9.96
 build camera from=camera at=-3,4.5,9.96

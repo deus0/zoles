@@ -1,11 +1,14 @@
-// a realm is being made: its sun and sky, and its level
+// a realm is being made: its colours, its sun and sky, and its level, all by its seed
 static void zoles_realm_event(iter* it) {
     zox_sys_world();
     const SkyPalette day = { { 150, 170, 190 }, { 200, 205, 210 } };
     for (int i = 0; i < it->count; i++) {
         zox_sys_e();
         spawn_day_sky(world, e, (color_rgb) { 230, 230, 230 }, day);
-        spawn_level(world, e, zoles_level, zoles_alone && players_playing < 2);
+        spawn_color_theme(world, e, zox_getv(e, Seed));
+        char level[64];
+        snprintf(level, sizeof(level), "%s seed=%i", zoles_level, zoles_seed(world, e, "level", 0));
+        spawn_level(world, e, level, zoles_alone && players_playing < 2);
     }
 }
 

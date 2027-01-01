@@ -4,7 +4,7 @@ texture concrete from=concrete seed=2
 material raw texture=concrete brightness=1.15
 material dark texture=concrete color=150,154,166
 material sunk texture=concrete color=205,212,226
-material strip color=255,176,72 glow=0.8
+material strip color=lamp:255,176,72 glow=0.35
 
 box wall size=4,4,0.4
 uv mapping of=wall as=box size=2                        # a panel of concrete is 2 metres

@@ -1,18 +1,19 @@
 # 3: a lift that only goes while its plate, across the room, is stood on: one holds it for the other, who finds a panel up there for
 #  a portal to fetch them by. One on their own has a crate for the plate
 level lift
+value iw=1.8 ih=2.4 ow=1.8 oh=2.4
 place at=0,0,0
 room at=0,0,0 size=12,8,12
-build look from=lift_look at=0,0,0
+build look from="lift_look iw=$iw ih=$ih ow=$ow oh=$oh" at=0,0,0
 build panels from=lift_panels at=0,0,0 portals=yes
 box ledge at=0,0,4 size=12,3.5,4
 box screen at=3,3.5,2.3 size=3.4,2.8,0.2
 # (sunk in the floor, to walk onto)
 lift at=-3,-0.17,0.9 size=2,0.2,2 rise=3.47 seconds=3 look=lift_platform frame=lift_frame
 switch hold at=4,0,-4 look=plate_pad frame=plate_frame
-crate alone=yes at=2,0,-3 size=0.4,0.4,0.4
+crate alone=yes at=2,0,-3 size=0.4,0.4,0.4 look=crate
 switch goal at=0,3.5,4.6 size=1.8,0.06,1.8 signal=2 by=all stays=yes look=plate_pad frame=plate_frame
-door at=0,3.5,6.25 size=1.8,2.4,0.3 signal=2 seconds=1.1 slide=1.15 look=gate_leaf
+door at=0,3.5,6.25 size=$ow,$oh,0.3 signal=2 seconds=1.1 slide=$ow/2+0.25 look=gate_leaf
 spawn at=-3.2,0,-4.8
 spawn at=-1.8,0,-4.8
 way at=-2.5,0,-5
@@ -27,5 +28,5 @@ way at=3,3.5,4.4
 build light from=ceiling_light at=0,7.95,-3.867
 build light from=ceiling_light at=0,7.95,0
 build light from=ceiling_light at=0,7.95,3.867
-build monitor from="wall_monitor seed=3" at=2,5.3,5.96
+build monitor from="wall_monitor wide=0.9" at=2,5.3,5.96
 build camera from=camera at=5.96,5.6,-2 turn=90

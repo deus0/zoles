@@ -1,12 +1,13 @@
 # the sixth chamber: a wall across it with a barred window
 #  thin, and not solid: what is walked on and shot at is its level's
 build window_look
+value iw=1.8 ih=2.4 ow=1.8 oh=2.4
 texture concrete from=concrete seed=17
-material raw texture=concrete brightness=1.1 color=226,240,226
-material dark texture=concrete color=150,154,166
-material ground texture=concrete color=176,180,190
-material trim color=110,150,96
-material strip color=220,255,214 glow=0.9
+material raw texture=concrete brightness=1.1 color=stone:226,240,226
+material dark texture=concrete color=stone:150,154,166
+material ground texture=concrete color=stone:176,180,190
+material trim color=secondary:110,150,96
+material strip color=lamp:220,255,214 glow=0.35
 
 box part_0 at=-4.98,0,0 size=0.04,5,14
 box part_1 at=4.98,0,0 size=0.04,5,14
@@ -14,8 +15,8 @@ box part_2 at=0,0,-6.98 size=9.92,5,0.04
 box part_3 at=0,0,6.98 size=9.92,5,0.04
 box part_4 at=0,0,-0.17 size=9.9,5,0.04
 box part_5 at=0,0,0.17 size=9.9,5,0.04
-cut of=part_2 at=-2.5,0,-7 size=1.8,2.4,1
-cut of=part_3 at=-3,0,7 size=1.8,2.4,1
+cut of=part_2 at=-2.5,0,-7 size=$iw,$ih,1
+cut of=part_3 at=-3,0,7 size=$ow,$oh,1
 cut of=part_4 at=1,0.9,-0.17 size=2.4,1.3,1
 cut of=part_5 at=1,0.9,0.17 size=2.4,1.3,1
 combine raws of=part_0,part_1,part_2,part_3,part_4,part_5
@@ -54,12 +55,12 @@ combine darks of=part_0,part_1,part_2,part_3,part_4,part_5,part_6,part_7,part_8,
 uv mapping of=darks as=box size=2
 apply material of=darks material=dark
 
-box part_0 at=-3.47,0,-6.93 size=0.14,2.54,0.14
-box part_1 at=-1.53,0,-6.93 size=0.14,2.54,0.14
-box part_2 at=-2.5,2.4,-6.93 size=1.8,0.14,0.14
-box part_3 at=-3.97,0,6.93 size=0.14,2.54,0.14
-box part_4 at=-2.03,0,6.93 size=0.14,2.54,0.14
-box part_5 at=-3,2.4,6.93 size=1.8,0.14,0.14
+box part_0 at=-2.5-$iw/2-0.07,0,-6.93 size=0.14,$ih+0.14,0.14
+box part_1 at=-2.5+$iw/2+0.07,0,-6.93 size=0.14,$ih+0.14,0.14
+box part_2 at=-2.5,$ih,-6.93 size=$iw,0.14,0.14
+box part_3 at=-3-$ow/2-0.07,0,6.93 size=0.14,$oh+0.14,0.14
+box part_4 at=-3+$ow/2+0.07,0,6.93 size=0.14,$oh+0.14,0.14
+box part_5 at=-3,$oh,6.93 size=$ow,0.14,0.14
 combine trims of=part_0,part_1,part_2,part_3,part_4,part_5
 apply material of=trims material=trim
 

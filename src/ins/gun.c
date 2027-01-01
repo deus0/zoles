@@ -1,7 +1,7 @@
-// a robot's gun in its hand: it points ahead (HoldsAhead). band: a ring on it, its robot's colour
-static entity spawn_robot_gun(ecs* world, entity hand, color_rgb band) {
+// a robot's gun in its hand: it points ahead (HoldsAhead). band: a ring on it, its robot's colour. seed: each robot's is its own
+static entity spawn_robot_gun(ecs* world, entity hand, color_rgb band, int seed) {
     char name[64];
-    snprintf(name, sizeof(name), "portal_gun band=%i,%i,%i", band.r, band.g, band.b);
+    snprintf(name, sizeof(name), "portal_gun band=%i,%i,%i seed=%i", band.r, band.g, band.b, seed);
     const entity e = spawn_build(world, hand, name, zox_getv(hand, Position3D), quaternion_identity);
     // from its wrist to the middle of the hand, a little ahead
     const float4 turn = hand_turn_ahead();
