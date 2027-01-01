@@ -1,0 +1,12 @@
+# a kitchen's glazed tiles, four across: each fired a little unlike, light along its top, grout between. Light, its colour its material's
+texture glazed size=128 tile=1
+fill color=146,142,134
+each i=0,3
+each j=0,3
+box tile color=floor(random($i*9+$j,206,236)),floor(random($i*9+$j,210,238)),floor(random($i*9+$j,210,238)) position=$i*32+3,$j*32+3 size=29,29
+box shade color=178,182,184 position=$i*32+3,$j*32+3 size=29,2
+box gleam color=255,255,255 position=$i*32+6,$j*32+25 size=18,3 round=1
+next
+next
+clouds color=255,255,255 count=3 amount=0.35 cover=0.5 soft=0.4
+clouds color=170,178,182 count=3 amount=0.3 cover=0.5 soft=0.5

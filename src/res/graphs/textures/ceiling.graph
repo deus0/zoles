@@ -1,0 +1,14 @@
+# a ceiling's tiles in their grid, two across: pressed fibre full of pinholes, a stain. Light, its colour its material's
+texture ceiling size=256 tile=1
+fill color=236,235,230
+clouds color=255,255,255 count=4 amount=0.4 cover=0.5
+clouds color=206,202,192 count=3 amount=0.3 cover=0.45
+specks color=164,162,156 count=255 width=2
+specks color=178,176,170 count=255 width=2
+clouds color=196,194,188 count=60 amount=0.35 cover=0.45 soft=0.4
+each i=0,1
+box bar color=216,216,214 position=0,$i*128 size=512,7
+box bar_up color=216,216,214 position=$i*128,0 size=7,512
+box bar_under color=150,149,145 position=0,$i*128+7 size=512,1
+box bar_side color=150,149,145 position=$i*128+7,0 size=1,512
+next

@@ -1,14 +1,21 @@
-# poured concrete: grey with stains in it, a joint round each panel and the holes its forms were tied through
-texture concrete size=128 tile=1
+# poured concrete: clouded as it dried, pores and hairlines in it, runs of water, a joint round each panel and the holes its forms were tied through
+texture concrete size=256 tile=1 for=wall
 fill color=168,168,163
-cells color=168,168,163 light=-0.05 count=6 width=20 amount=0.04
-specks color=168,168,163 light=0.05 count=10 width=5
-specks color=168,168,163 light=-0.09 count=26 width=2
-ripples count=2 amount=0.04
-vary amount=8
-box joint color=112,112,110 position=0,0 size=256,3
-box joint side color=112,112,110 position=0,0 size=3,256
-box hole color=96,96,94 position=24,24 size=6,6 round=3
-box hole color=96,96,94 position=104,24 size=6,6 round=3
-box hole color=96,96,94 position=24,104 size=6,6 round=3
-box hole color=96,96,94 position=104,104 size=6,6 round=3
+clouds color=204,203,197 count=3 amount=0.5 cover=0.55
+clouds color=124,123,118 count=3 amount=0.4 cover=0.55
+clouds color=134,133,128 count=14 amount=0.35 cover=0.45 soft=0.4
+clouds color=206,205,199 count=60 amount=0.35 cover=0.4 soft=0.4
+scratches color=126,122,114 count=22 length=150 width=9 turn=90 fan=1 amount=0.2
+scratches color=112,110,106 count=9 length=60 width=0.8 amount=0.4
+specks color=116,115,111 count=70 width=2
+vary amount=5
+box joint color=108,108,105 position=0,0 size=512,4
+box joint side color=108,108,105 position=0,0 size=4,512
+box lit color=196,196,190 position=0,4 size=512,1
+box lit side color=196,196,190 position=4,0 size=1,512
+each i=0,1
+each j=0,1
+box rim color=142,142,138 position=48+$i*160,48+$j*160 size=16,16 round=8
+box hole color=84,84,82 position=48+$i*160,48+$j*160 size=11,11 round=5
+next
+next

@@ -1,0 +1,8 @@
+# a worktop of cut stone: grains close together, dark and light, polished. Light, its colour its material's
+texture worktop size=256 tile=1
+fill color=206,204,200
+clouds color=240,238,232 count=30 amount=0.8 cover=0.45 soft=0.1
+clouds color=120,116,112 count=34 amount=0.7 cover=0.35 soft=0.1
+clouds color=84,82,82 count=48 amount=0.7 cover=0.26 soft=0.08
+specks color=250,248,244 count=90 width=2
+clouds color=255,255,255 count=2 amount=0.2 cover=0.5

@@ -1,0 +1,8 @@
+# a kitchen's steel, wiped ten thousand times: brushed across, swirls of a cloth, soft light in it. Light, its colour its material's
+texture steel size=256 tile=1
+fill color=222,225,228
+clouds color=255,255,255 count=1 stretch=4 amount=0.6 cover=0.6
+clouds color=160,166,174 count=2 stretch=40 amount=0.45 cover=0.6
+scratches color=255,255,255 count=140 length=150 width=0.7 fan=1 amount=0.4
+scratches color=140,146,154 count=90 length=120 width=0.7 fan=1 amount=0.3
+scratches color=255,255,255 count=40 length=30 width=0.7 amount=0.3
